@@ -302,6 +302,23 @@
   .cloud-stat-row span:last-child { font-family: var(--mono); font-size: 11px; color: var(--text-soft); }
   .btn-cloud-connected { border-color: rgba(250,204,21,0.42); color: #fef08a; }
 
+  .team-modal { max-width: 560px; }
+  .team-list { display: grid; gap: 7px; max-height: 240px; overflow-y: auto; }
+  .team-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border-radius: 8px;
+    background: var(--bg-elev); border: 1px solid var(--border);
+  }
+  .team-row-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .team-email { font-size: 12.5px; color: var(--text); font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+  .team-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .ch-badge {
+    font-family: var(--mono); font-size: 9.5px; padding: 1px 6px; border-radius: 4px;
+    border: 1px solid var(--border-strong); color: var(--text-soft); background: rgba(255,255,255,0.04);
+  }
+  .ch-badge.erp { border-color: rgba(251,146,60,0.45); color: #fdba74; background: rgba(249,115,22,0.14); }
+  .ch-badge.naia { border-color: rgba(250,204,21,0.42); color: #fde047; background: rgba(250,204,21,0.10); }
+
   .global-search {
     position: relative; flex: 1; max-width: 320px; min-width: 170px;
   }
@@ -1006,6 +1023,10 @@
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
           Cuenta y Estado Supabase
         </button>
+        <button class="dd-item" id="btnOpenTeamMenu" style="display:none;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Equipo y Accesos (ERP / Frentes)
+        </button>
         <button class="dd-item" id="btnSyncNow">
           <svg class="ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
           Sincronizar ahora con Supabase
@@ -1518,10 +1539,70 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
           <button class="btn btn-danger btn-sm" id="btnCloudSignOut" type="button">Cerrar sesión</button>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btnOpenTeamFromCloud" type="button" style="display:none;">Equipo / ERP</button>
             <button class="btn btn-sm" id="btnPushLocalToCloud" type="button" title="Sube tu estado local actual a Supabase">Subir local → Nube</button>
             <button class="btn btn-primary btn-sm" id="btnPullCloudNow" type="button">Sincronizar ahora</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TEAM & WORKSPACE ACCESS MODAL ==================== -->
+<div class="modal-backdrop" id="teamModalBackdrop">
+  <div class="auth-modal team-modal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="auth-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg class="ico" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <h3 id="teamModalTitle" style="font-size:14.5px;font-weight:500;letter-spacing:-0.015em;">Equipo y Accesos por Frente (RLS)</h3>
+      </div>
+      <button class="btn btn-sm" id="btnCloseTeamModal" type="button">Cerrar</button>
+    </div>
+
+    <div class="auth-body">
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+        Autoriza colaboradores por correo en un frente específico. Las cuentas con canal <strong style="color:#fdba74;">Solo ERP COBALTO</strong> sincronizan en vivo con tu módulo de Dirección del ERP y tienen bloqueado el acceso a NAIA Planning y a tus frentes AGM/NAIA.
+      </div>
+
+      <form id="teamInviteForm" style="display:grid;gap:10px;">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="teamEmail">Correo del colaborador</label>
+            <input type="email" id="teamEmail" class="input" required placeholder="colaborador@empresa.com">
+          </div>
+          <div class="field">
+            <label for="teamWorkspace">Frente autorizado</label>
+            <select id="teamWorkspace" class="select">
+              <option value="COBALTO">COBALTO (Planta / ERP)</option>
+              <option value="AGM">AGM (Taller)</option>
+              <option value="NAIA">NAIA (Tech &amp; Apps)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="teamRole">Permiso</label>
+            <select id="teamRole" class="select">
+              <option value="editor">Editor (ver, crear y editar)</option>
+              <option value="viewer">Solo lectura</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="teamChannel">Canal de acceso</label>
+            <select id="teamChannel" class="select">
+              <option value="erp_cobalto">Solo ERP COBALTO (bloqueado en NAIA Planning)</option>
+              <option value="naia">Acceso directo en NAIA Planning (solo frente asignado)</option>
+            </select>
+          </div>
+        </div>
+        <div id="teamMsg" class="auth-msg"></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary btn-sm" id="btnAddTeamMember" type="submit">+ Autorizar colaborador</button>
+        </div>
+      </form>
+
+      <div>
+        <div style="font-size:10px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:7px;">Accesos activos</div>
+        <div class="team-list" id="teamMembersList"></div>
       </div>
     </div>
   </div>
@@ -1599,6 +1680,9 @@ let realtimeState = 'Desconectado';
 let cloudSyncStatus = 'local'; // 'local' | 'syncing' | 'live' | 'pending' | 'offline'
 let lastCloudSyncAt = null;
 let workspaceDbIdByCode = {};
+let workspaceOwnerByCode = {};
+let isBoardOwner = false;
+let teamMembersCache = [];
 let activeCloudWrites = 0;
 let lastLocalWriteAt = 0;
 let realtimeRefreshTimer = null;
@@ -1746,12 +1830,14 @@ async function ensureWorkspaceDbId(wsCode) {
 }
 
 async function syncTaskRow(task) {
-  const wsDbId = await ensureWorkspaceDbId(task.workspace || 'COBALTO');
+  const wsCode = task.workspace || 'COBALTO';
+  const wsDbId = await ensureWorkspaceDbId(wsCode);
+  const wsOwnerId = workspaceOwnerByCode[wsCode] || cloudUser.id;
   const sortOrder = Math.max(1, state.tasks.findIndex(x => x.id === task.id) + 1);
   const { data, error } = await sb
     .from('tasks')
     .upsert({
-      owner_id: cloudUser.id,
+      owner_id: wsOwnerId,
       code: task.id,
       workspace_id: wsDbId,
       title: task.title,
@@ -1763,7 +1849,8 @@ async function syncTaskRow(task) {
       tags: Array.isArray(task.tags) ? task.tags : [],
       is_weekly_goal: !!task.isWeeklyGoal,
       pinned_today: !!task.pinnedToday,
-      sort_order: sortOrder
+      sort_order: sortOrder,
+      updated_by_email: (cloudUser.email || '').toLowerCase()
     }, { onConflict: 'owner_id,code' })
     .select('id')
     .single();
@@ -1774,6 +1861,10 @@ async function syncTaskRow(task) {
 
 async function syncTaskFull(task) {
   const taskDbId = await syncTaskRow(task);
+  const wsCode = task.workspace || 'COBALTO';
+  const wsDbId = workspaceDbIdByCode[wsCode];
+  const wsOwnerId = workspaceOwnerByCode[wsCode] || cloudUser.id;
+  const actorEmail = (cloudUser.email || '').toLowerCase();
 
   // Sync subtasks
   const subs = (task.subtasks || []).filter(s => s && String(s.text || '').trim());
@@ -1784,13 +1875,15 @@ async function syncTaskFull(task) {
       s.id = cid;
       keepClientIds.add(cid);
       return {
-        owner_id: cloudUser.id,
+        owner_id: wsOwnerId,
+        workspace_id: wsDbId,
         task_id: taskDbId,
         client_id: cid,
         text: s.text.trim(),
         done: !!s.done,
         group_name: s.group || '',
-        sort_order: idx + 1
+        sort_order: idx + 1,
+        updated_by_email: actorEmail
       };
     });
     const { data: upsertedSubs, error: subErr } = await sb
@@ -1837,12 +1930,14 @@ async function syncTaskFull(task) {
       const parsedTs = new Date(label.replace(' ', 'T'));
       const loggedAt = isNaN(parsedTs.getTime()) ? new Date().toISOString() : parsedTs.toISOString();
       return {
-        owner_id: cloudUser.id,
+        owner_id: wsOwnerId,
+        workspace_id: wsDbId,
         task_id: taskDbId,
         logged_at_label: label,
         logged_at: loggedAt,
         body: l.text.trim(),
-        sort_order: idx + 1
+        sort_order: idx + 1,
+        author_email: actorEmail
       };
     });
     const { data: insertedLogs, error: insLogErr } = await sb
@@ -1864,26 +1959,31 @@ async function syncSubtaskToggle(taskId, subId) {
   const subIdx = (task.subtasks || []).findIndex(s => s.id === subId);
   if (subIdx === -1) return;
   const sub = task.subtasks[subIdx];
+  const wsCode = task.workspace || 'COBALTO';
+  const wsDbId = workspaceDbIdByCode[wsCode];
+  const wsOwnerId = workspaceOwnerByCode[wsCode] || cloudUser.id;
+  const actorEmail = (cloudUser.email || '').toLowerCase();
   const { data, error } = await sb
     .from('task_subtasks')
     .upsert({
-      owner_id: cloudUser.id,
+      owner_id: wsOwnerId,
+      workspace_id: wsDbId,
       task_id: task.dbId,
       client_id: sub.id,
       text: sub.text,
       done: !!sub.done,
       group_name: sub.group || '',
-      sort_order: subIdx + 1
+      sort_order: subIdx + 1,
+      updated_by_email: actorEmail
     }, { onConflict: 'task_id,client_id' })
     .select('id')
     .single();
   if (error) throw error;
   sub.dbId = data.id;
 
-  // Keep task status in sync if checking subtask auto-started the task
   const { error: stErr } = await sb
     .from('tasks')
-    .update({ status: task.status })
+    .update({ status: task.status, updated_by_email: actorEmail })
     .eq('id', task.dbId);
   if (stErr) throw stErr;
 }
@@ -1958,11 +2058,12 @@ async function pullFromSupabase(opts = {}) {
     updateSyncBadge();
   }
   try {
-    const [wsRes, tRes, sRes, lRes] = await Promise.all([
-      sb.from('workspaces').select('id, code, name, subtitle, color, sort_order').order('sort_order', { ascending: true }).order('id', { ascending: true }),
-      sb.from('tasks').select('id, code, workspace_id, title, description, priority, status, due_date, people, tags, is_weekly_goal, pinned_today, sort_order, updated_at').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+    const [wsRes, tRes, sRes, lRes, mRes] = await Promise.all([
+      sb.from('workspaces').select('id, owner_id, code, name, subtitle, color, sort_order').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      sb.from('tasks').select('id, code, workspace_id, title, description, priority, status, due_date, people, tags, is_weekly_goal, pinned_today, sort_order, updated_at, updated_by_email').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       sb.from('task_subtasks').select('id, task_id, client_id, text, done, group_name, sort_order').order('sort_order', { ascending: true }).order('id', { ascending: true }),
-      sb.from('task_logs').select('id, task_id, logged_at_label, body, sort_order').order('sort_order', { ascending: true }).order('id', { ascending: true })
+      sb.from('task_logs').select('id, task_id, logged_at_label, body, sort_order, author_email').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      sb.from('workspace_members').select('id, workspace_id, member_email, role, access_channel, user_id').order('created_at', { ascending: true })
     ]);
 
     if (wsRes.error) throw wsRes.error;
@@ -1971,11 +2072,31 @@ async function pullFromSupabase(opts = {}) {
     if (lRes.error) throw lRes.error;
 
     const wsRows = wsRes.data || [];
+    const memberRows = mRes.error ? [] : (mRes.data || []);
+    const myEmail = (cloudUser.email || '').toLowerCase();
+    const myMemberships = memberRows.filter(m => m.user_id === cloudUser.id || (m.member_email || '').toLowerCase() === myEmail);
+
+    isBoardOwner = wsRows.some(w => w.owner_id === cloudUser.id);
+    const hasNaiaAccess = isBoardOwner || myMemberships.some(m => m.access_channel === 'naia');
+
+    if (!hasNaiaAccess && myMemberships.some(m => m.access_channel === 'erp_cobalto')) {
+      await sb.auth.signOut();
+      handleSignedOutUser();
+      openAuthModal();
+      setAuthMessage('Tu cuenta tiene acceso habilitado únicamente desde el módulo de Dirección del ERP COBALTO.', 'err');
+      return false;
+    }
+
+    teamMembersCache = memberRows;
+    updateOwnerUI();
+
     const wsCodeById = {};
     workspaceDbIdByCode = {};
+    workspaceOwnerByCode = {};
     wsRows.forEach(w => {
       wsCodeById[w.id] = w.code;
       workspaceDbIdByCode[w.code] = w.id;
+      workspaceOwnerByCode[w.code] = w.owner_id;
     });
 
     const subsByTask = new Map();
@@ -1996,7 +2117,8 @@ async function pullFromSupabase(opts = {}) {
       logsByTask.get(l.task_id).push({
         dbId: l.id,
         date: l.logged_at_label,
-        text: l.body
+        text: l.body,
+        author: l.author_email || ''
       });
     });
 
@@ -2007,7 +2129,7 @@ async function pullFromSupabase(opts = {}) {
     const mappedTasks = (tRes.data || []).map(t => ({
       id: t.code,
       dbId: t.id,
-      workspace: wsCodeById[t.workspace_id] || 'COBALTO',
+      workspace: wsCodeById[t.workspace_id] || (mappedWorkspaces[0]?.id || 'COBALTO'),
       title: t.title,
       description: t.description || '',
       priority: t.priority,
@@ -2017,6 +2139,7 @@ async function pullFromSupabase(opts = {}) {
       tags: Array.isArray(t.tags) ? t.tags : [],
       isWeeklyGoal: !!t.is_weekly_goal,
       pinnedToday: !!t.pinned_today,
+      updatedBy: t.updated_by_email || '',
       subtasks: subsByTask.get(t.id) || [],
       logs: logsByTask.get(t.id) || []
     }));
@@ -2029,6 +2152,7 @@ async function pullFromSupabase(opts = {}) {
       tasks: mappedTasks
     };
 
+    syncWorkspaceControlsVisibility();
     lastCloudSyncAt = Date.now();
     cloudSyncStatus = 'live';
     setPendingSync(false);
@@ -2113,12 +2237,145 @@ async function handleSignedInUser(user) {
 
 function handleSignedOutUser() {
   cloudUser = null;
+  isBoardOwner = false;
+  teamMembersCache = [];
+  updateOwnerUI();
   unsubscribeRealtime();
   cloudSyncStatus = 'local';
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   state = deepClone(DEFAULT_DATA);
   renderAll();
   updateSyncBadge();
+}
+
+/* ==================== TEAM & ACCESS MANAGER (OWNER ONLY) ==================== */
+function updateOwnerUI() {
+  const show = !!(cloudUser && isBoardOwner);
+  const mBtn = document.getElementById('btnOpenTeamMenu');
+  const cBtn = document.getElementById('btnOpenTeamFromCloud');
+  if (mBtn) mBtn.style.display = show ? 'flex' : 'none';
+  if (cBtn) cBtn.style.display = show ? 'inline-flex' : 'none';
+}
+
+function syncWorkspaceControlsVisibility() {
+  const allowed = new Set((state.workspaces || []).map(w => w.id));
+  document.querySelectorAll('#wsPills .ws-pill').forEach(btn => {
+    const ws = btn.dataset.ws;
+    if (ws === 'ALL') btn.style.display = allowed.size > 1 ? '' : 'none';
+    else btn.style.display = allowed.has(ws) ? '' : 'none';
+  });
+  if (activeWorkspace !== 'ALL' && !allowed.has(activeWorkspace)) {
+    activeWorkspace = allowed.size === 1 ? [...allowed][0] : 'ALL';
+  }
+}
+
+function setTeamMessage(text, kind) {
+  const el = document.getElementById('teamMsg');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'auth-msg' + (text ? ' show' : '') + (kind ? ' ' + kind : '');
+}
+
+async function loadTeamMembers() {
+  if (!sb || !cloudUser || !isBoardOwner) return;
+  const { data, error } = await sb
+    .from('workspace_members')
+    .select('id, workspace_id, member_email, role, access_channel, user_id')
+    .order('workspace_id', { ascending: true })
+    .order('created_at', { ascending: true });
+  if (!error && data) {
+    teamMembersCache = data;
+    renderTeamMembers();
+  }
+}
+
+function renderTeamMembers() {
+  const box = document.getElementById('teamMembersList');
+  if (!box) return;
+  const wsCodeById = {};
+  (state.workspaces || []).forEach(w => { if (w.dbId) wsCodeById[w.dbId] = w.id; });
+  const rows = teamMembersCache.filter(m => m.role !== 'owner');
+  if (!rows.length) {
+    box.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:12px;text-align:center;border:1px dashed var(--border);border-radius:8px;">Solo tú tienes acceso actualmente. Agrega colaboradores arriba para COBALTO (ERP) o para AGM / NAIA.</div>';
+    return;
+  }
+  box.innerHTML = rows.map(m => {
+    const wsCode = wsCodeById[m.workspace_id] || 'COBALTO';
+    const isErp = m.access_channel === 'erp_cobalto';
+    const linked = m.user_id ? 'Cuenta activa' : 'Pendiente de registro';
+    return `
+      <div class="team-row">
+        <div class="team-row-info">
+          <div class="team-email">${esc(m.member_email)}</div>
+          <div class="team-badges">
+            <span class="badge b-ws-${wsCode}">${esc(wsCode)}</span>
+            <span class="ch-badge ${isErp ? 'erp' : 'naia'}">${isErp ? 'Solo ERP COBALTO' : 'NAIA Planning'}</span>
+            <span class="ch-badge">${m.role === 'editor' ? 'Editor' : 'Solo lectura'}</span>
+            <span class="ch-badge">${linked}</span>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-sm" type="button" onclick="removeTeamMember(${m.id}, '${esc(m.member_email).replace(/'/g,"\\'")}')">Quitar</button>
+      </div>
+    `;
+  }).join('');
+}
+
+async function openTeamModal() {
+  if (!cloudUser || !isBoardOwner) { toast('Solo el propietario puede administrar accesos.'); return; }
+  closeAuthModal();
+  setTeamMessage('', '');
+  document.getElementById('teamModalBackdrop').classList.add('open');
+  renderTeamMembers();
+  await loadTeamMembers();
+  setTimeout(() => document.getElementById('teamEmail').focus(), 40);
+}
+
+function closeTeamModal() {
+  document.getElementById('teamModalBackdrop').classList.remove('open');
+}
+
+async function handleInviteMember(ev) {
+  ev.preventDefault();
+  if (!sb || !cloudUser || !isBoardOwner) return;
+  const email = document.getElementById('teamEmail').value.trim().toLowerCase();
+  const wsCode = document.getElementById('teamWorkspace').value;
+  const role = document.getElementById('teamRole').value;
+  const channel = document.getElementById('teamChannel').value;
+  const wsDbId = workspaceDbIdByCode[wsCode];
+  if (!email || !wsDbId) { setTeamMessage('Verifica el correo y sincroniza primero con Supabase.', 'err'); return; }
+
+  const btn = document.getElementById('btnAddTeamMember');
+  btn.disabled = true;
+  setTeamMessage('Guardando autorización con RLS…', '');
+  try {
+    const { error } = await sb
+      .from('workspace_members')
+      .insert({
+        workspace_id: wsDbId,
+        member_email: email,
+        role,
+        access_channel: channel,
+        invited_by: cloudUser.id
+      });
+    if (error) throw error;
+    document.getElementById('teamEmail').value = '';
+    setTeamMessage(`Autorizado ${email} en ${wsCode} (${channel === 'erp_cobalto' ? 'Solo ERP COBALTO' : 'NAIA Planning'}). Ya puede iniciar sesión con su correo y contraseña.`, 'ok');
+    await loadTeamMembers();
+  } catch (err) {
+    const msg = /duplicate|unique/i.test(err?.message || '') ? 'Ese correo ya está autorizado en ese frente.' : (err?.message || 'Error al autorizar');
+    setTeamMessage(msg, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function removeTeamMember(memberId, email) {
+  if (!sb || !cloudUser || !isBoardOwner) return;
+  if (!confirm(`¿Revocar acceso a ${email}?`)) return;
+  const { error } = await sb.from('workspace_members').delete().eq('id', memberId);
+  if (error) { setTeamMessage('No se pudo quitar: ' + error.message, 'err'); return; }
+  toast(`Acceso revocado: ${email}`);
+  await loadTeamMembers();
 }
 
 /* ==================== AUTH MODAL UI ==================== */
@@ -3359,6 +3616,14 @@ document.getElementById('syncPill').addEventListener('click', openAuthModal);
 document.getElementById('syncPill').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAuthModal(); } });
 document.getElementById('btnCloudAuth').addEventListener('click', openAuthModal);
 document.getElementById('btnOpenCloudMenu').addEventListener('click', () => { dd.classList.remove('open'); openAuthModal(); });
+document.getElementById('btnOpenTeamMenu').addEventListener('click', () => { dd.classList.remove('open'); openTeamModal(); });
+document.getElementById('btnOpenTeamFromCloud').addEventListener('click', openTeamModal);
+document.getElementById('btnCloseTeamModal').addEventListener('click', closeTeamModal);
+document.getElementById('teamModalBackdrop').addEventListener('click', e => { if (e.target.id === 'teamModalBackdrop') closeTeamModal(); });
+document.getElementById('teamInviteForm').addEventListener('submit', handleInviteMember);
+document.getElementById('teamWorkspace').addEventListener('change', e => {
+  document.getElementById('teamChannel').value = e.target.value === 'COBALTO' ? 'erp_cobalto' : 'naia';
+});
 document.getElementById('btnSyncNow').addEventListener('click', async () => {
   dd.classList.remove('open');
   if (!cloudUser) { openAuthModal(); return; }
@@ -3451,7 +3716,7 @@ document.getElementById('btnGlassMode').addEventListener('click', () => { glassI
 applyGlassMode(false);
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDrawer(); closeAuthModal(); dd.classList.remove('open'); }
+  if (e.key === 'Escape') { closeDrawer(); closeAuthModal(); closeTeamModal(); dd.classList.remove('open'); }
   const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
   if (e.key === '/' && !typing) { e.preventDefault(); document.getElementById('globalSearch').focus(); }
   if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !typing) { e.preventDefault(); openDrawer(null); }
