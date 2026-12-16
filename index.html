@@ -144,7 +144,7 @@
   strong { font-weight: 500; color: var(--text); }
 
   /* Frosted Glassmorphism */
-  .kpi-card, .panel, .filters-bar, .quick-bar, .task-card, .kanban-col, .quadrant, .hero-plan, .cal-wrap, .toast {
+  .kpi-card, .chart-card, .panel, .filters-bar, .quick-bar, .task-card, .kanban-col, .quadrant, .hero-plan, .cal-wrap, .toast {
     backdrop-filter: blur(var(--glass-blur)) saturate(135%);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
     box-shadow: var(--glass-shadow);
@@ -460,7 +460,97 @@
   .kpi-val { font-size: 28px; font-weight: 200; margin-top: 5px; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .kpi-sub { font-size: 11px; font-weight: 300; color: var(--text-muted); margin-top: 5px; }
   .kpi-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 99px; margin-top: 9px; overflow: hidden; }
-  .kpi-bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--naia)); transition: width 0.3s; }
+  .kpi-bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f97316, #facc15, #ffffff); transition: width 0.3s; }
+
+  /* ==================== EXECUTIVE CHARTS GRID ==================== */
+  .charts-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 1120px) { .charts-grid { grid-template-columns: 1fr; } }
+
+  .chart-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px 17px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chart-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .chart-title {
+    font-size: 12px; font-weight: 500; color: var(--text);
+    display: flex; align-items: center; gap: 7px; letter-spacing: -0.01em;
+  }
+  .chart-title .ico { color: var(--accent); }
+  .chart-sub { font-size: 10.5px; color: var(--text-muted); font-family: var(--mono); }
+
+  .donut-wrap {
+    display: flex; align-items: center; gap: 16px; flex: 1;
+  }
+  .donut-svg { width: 108px; height: 108px; flex-shrink: 0; overflow: visible; }
+  .donut-seg { transition: stroke-dasharray 0.35s ease, opacity 0.15s; cursor: pointer; }
+  .donut-seg:hover { opacity: 0.82; }
+  .donut-legend { display: grid; gap: 6px; flex: 1; min-width: 0; }
+  .legend-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 4px 7px; border-radius: 6px; cursor: pointer;
+    background: rgba(255,255,255,0.02); border: 1px solid transparent;
+    transition: background 0.14s, border-color 0.14s; font-size: 11.5px;
+  }
+  .legend-row:hover { background: rgba(255,255,255,0.06); border-color: var(--border); }
+  .legend-left { display: flex; align-items: center; gap: 7px; color: var(--text-soft); min-width: 0; }
+  .legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .legend-val { font-family: var(--mono); font-size: 11px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .legend-pct { color: var(--text-muted); font-size: 10px; }
+
+  .hbar-list { display: grid; gap: 8px; }
+  .hbar-row {
+    display: grid; gap: 4px; cursor: pointer; padding: 3px 5px; border-radius: 6px;
+    transition: background 0.14s;
+  }
+  .hbar-row:hover { background: rgba(255,255,255,0.045); }
+  .hbar-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+  .hbar-lbl { color: var(--text-soft); font-weight: 400; display: flex; align-items: center; gap: 6px; }
+  .hbar-num { font-family: var(--mono); font-size: 11px; color: var(--text); }
+  .hbar-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+  .due-strip {
+    margin-top: 2px; padding-top: 9px; border-top: 1px solid var(--border-subtle);
+    display: grid; gap: 6px;
+  }
+  .due-stacked {
+    height: 7px; border-radius: 99px; overflow: hidden; display: flex; gap: 2px;
+    background: rgba(255,255,255,0.06); cursor: pointer;
+  }
+  .due-seg { height: 100%; transition: width 0.35s ease; }
+  .due-legend {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    font-size: 10px; color: var(--text-muted); font-family: var(--mono);
+  }
+  .due-legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+  .vbar-chart {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    align-items: end; flex: 1; padding-top: 6px;
+  }
+  .vbar-col {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    cursor: pointer; padding: 6px 6px 8px; border-radius: 8px;
+    border: 1px solid transparent; transition: background 0.14s, border-color 0.14s;
+  }
+  .vbar-col:hover, .vbar-col.is-active { background: rgba(255,255,255,0.05); border-color: var(--border); }
+  .vbar-pct { font-family: var(--mono); font-size: 11px; font-weight: 500; }
+  .vbar-stage {
+    width: 100%; max-width: 56px; height: 84px;
+    background: rgba(255,255,255,0.045); border: 1px solid var(--border-subtle);
+    border-radius: 7px; padding: 3px; display: flex; align-items: flex-end; gap: 3px;
+  }
+  .vbar-bar {
+    flex: 1; border-radius: 4px; min-height: 4px; transition: height 0.35s ease;
+  }
+  .vbar-name { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--text); }
+  .vbar-meta { font-family: var(--mono); font-size: 10px; color: var(--text-muted); text-align: center; }
 
   /* ==================== PANELS ==================== */
   .panel {
@@ -1012,6 +1102,7 @@
   <!-- ========== VIEW 1: DASHBOARD (HOY & ENFOQUE) ========== -->
   <section id="view-dashboard" class="view active">
     <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="charts-grid" id="chartsGrid"></div>
 
     <div class="panel">
       <div class="panel-head">
@@ -2354,6 +2445,8 @@ function renderDashboard() {
     </div>
   `;
 
+  renderAnalyticsCharts(scoped, active);
+
   const timelineTasks = state.tasks
     .filter(t => t.status !== 'done' && t.dueDate && (t.priority === 'P1' || getDueInfo(t.dueDate, t.status).days <= 6))
     .filter(t => activeWorkspace === 'ALL' || t.workspace === activeWorkspace)
@@ -2416,6 +2509,168 @@ function renderDashboard() {
       </div>
     `;
   }).join('');
+}
+
+/* ==================== RENDER: EXECUTIVE ANALYTICS CHARTS ==================== */
+function renderAnalyticsCharts(scoped, active) {
+  const el = document.getElementById('chartsGrid');
+  if (!el) return;
+
+  // 1. Status Donut Chart (in_progress = orange, todo = yellow, waiting = red, done = white)
+  const stDefs = [
+    { key: 'in_progress', label: 'En proceso', color: '#fb923c' },
+    { key: 'todo', label: 'Por hacer', color: '#facc15' },
+    { key: 'waiting', label: 'En espera', color: '#ef4444' },
+    { key: 'done', label: 'Completado', color: '#ffffff' }
+  ];
+  const totalScoped = scoped.length;
+  const r = 40;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const stCounts = stDefs.map(d => {
+    const count = scoped.filter(t => t.status === d.key).length;
+    const pct = totalScoped ? Math.round((count / totalScoped) * 100) : 0;
+    return { ...d, count, pct };
+  });
+
+  const donutSegs = totalScoped
+    ? stCounts.filter(s => s.count > 0).map(s => {
+        const len = (s.count / totalScoped) * circ;
+        const dash = `${Math.max(0, len - 1.5).toFixed(2)} ${(circ - Math.max(0, len - 1.5)).toFixed(2)}`;
+        const seg = `<circle class="donut-seg" cx="54" cy="54" r="${r}" fill="none" stroke="${s.color}" stroke-width="11" stroke-dasharray="${dash}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 54 54)" onclick="jumpFilter('ALL','${s.key}')"><title>${esc(s.label)}: ${s.count} (${s.pct}%)</title></circle>`;
+        offset += len;
+        return seg;
+      }).join('')
+    : `<circle cx="54" cy="54" r="${r}" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="11"></circle>`;
+
+  const doneCount = stCounts.find(s => s.key === 'done')?.count || 0;
+  const inProgCount = stCounts.find(s => s.key === 'in_progress')?.count || 0;
+
+  // 2. Priority Bars (P1 Red, P2 Orange, P3 Yellow, P4 White) + Due Horizon Strip
+  const prDefs = [
+    { key: 'P1', label: 'P1 · Crítico', color: '#ef4444' },
+    { key: 'P2', label: 'P2 · Alta', color: '#fb923c' },
+    { key: 'P3', label: 'P3 · Media', color: '#facc15' },
+    { key: 'P4', label: 'P4 · Estratégico', color: '#ffffff' }
+  ];
+  const actTotal = active.length;
+  const prBarsHtml = prDefs.map(p => {
+    const cnt = active.filter(t => t.priority === p.key).length;
+    const pct = actTotal ? Math.round((cnt / actTotal) * 100) : 0;
+    return `
+      <div class="hbar-row" onclick="jumpFilter('${p.key}','ACTIVE')">
+        <div class="hbar-top">
+          <span class="hbar-lbl"><span class="legend-dot" style="background:${p.color}"></span>${p.label}</span>
+          <span class="hbar-num">${cnt} <span class="legend-pct">${pct}%</span></span>
+        </div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${p.color}"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  let dueUrgent = 0, dueWeek = 0, dueMonth = 0, dueLater = 0;
+  active.forEach(t => {
+    const d = getDueInfo(t.dueDate, t.status).days;
+    if (d <= 1) dueUrgent++;
+    else if (d <= 4) dueWeek++;
+    else if (d <= 30) dueMonth++;
+    else dueLater++;
+  });
+  const dueDiv = Math.max(1, actTotal);
+
+  // 3. Workspace Comparison Columns (COBALTO Orange, AGM Yellow, NAIA White)
+  const wsColors = { COBALTO: '#fb923c', AGM: '#facc15', NAIA: '#ffffff' };
+  const wsStats = (state.workspaces || []).map(ws => {
+    const allWs = state.tasks.filter(t => t.workspace === ws.id);
+    const actWs = allWs.filter(t => t.status !== 'done');
+    const p1Ws = actWs.filter(t => t.priority === 'P1').length;
+    let sDone = 0, sTot = 0;
+    allWs.forEach(t => { const p = getTaskProgress(t); sDone += p.done; sTot += p.total; });
+    const pct = sTot ? Math.round((sDone / sTot) * 100) : 0;
+    return { id: ws.id, name: ws.name, active: actWs.length, p1: p1Ws, pct, color: wsColors[ws.id] || '#facc15' };
+  });
+  const maxActWs = Math.max(1, ...wsStats.map(w => w.active));
+
+  const wsColsHtml = wsStats.map(w => {
+    const actH = Math.max(8, Math.round((w.active / maxActWs) * 100));
+    const p1H = w.p1 ? Math.max(10, Math.round((w.p1 / maxActWs) * 100)) : 4;
+    const isSelected = activeWorkspace === w.id;
+    return `
+      <div class="vbar-col ${isSelected ? 'is-active' : ''}" onclick="setWorkspace('${isSelected ? 'ALL' : w.id}')" title="Clic para filtrar por ${esc(w.name)}">
+        <div class="vbar-pct" style="color:${w.color}">${w.active} act · ${w.pct}%</div>
+        <div class="vbar-stage">
+          <div class="vbar-bar" style="height:${actH}%;background:${w.color}" title="Activos: ${w.active}"></div>
+          <div class="vbar-bar" style="height:${p1H}%;background:${w.p1 ? '#ef4444' : 'rgba(255,255,255,0.12)'}" title="Críticos P1: ${w.p1}"></div>
+        </div>
+        <div class="vbar-name">${esc(w.name)}</div>
+        <div class="vbar-meta">${w.p1} P1</div>
+      </div>
+    `;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="chart-card">
+      <div class="chart-head">
+        <div class="chart-title">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          Distribución por Estado
+        </div>
+        <span class="chart-sub">${activeWorkspace === 'ALL' ? 'GLOBAL' : esc(activeWorkspace)}</span>
+      </div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" viewBox="0 0 108 108" aria-label="Gráfica de estado de pendientes">
+          <circle cx="54" cy="54" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="11"></circle>
+          ${donutSegs}
+          <text x="54" y="51" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="300" font-family="Inter,sans-serif">${totalScoped}</text>
+          <text x="54" y="65" text-anchor="middle" fill="#8c98a9" font-size="8.5" font-family="JetBrains Mono,monospace">${doneCount} CERR · ${inProgCount} PROC</text>
+        </svg>
+        <div class="donut-legend">
+          ${stCounts.map(s => `
+            <div class="legend-row" onclick="jumpFilter('ALL','${s.key}')">
+              <span class="legend-left"><span class="legend-dot" style="background:${s.color}"></span>${s.label}</span>
+              <span class="legend-val">${s.count}<span class="legend-pct">${s.pct}%</span></span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div class="chart-title">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Prioridades P1–P4 &amp; Vencimientos
+        </div>
+        <span class="chart-sub">${actTotal} ACTIVOS</span>
+      </div>
+      <div class="hbar-list">${prBarsHtml}</div>
+      <div class="due-strip">
+        <div class="due-stacked" onclick="jumpFilter('ALL','ACTIVE','due')" title="Clic para ordenar por fecha más cercana">
+          ${dueUrgent ? `<div class="due-seg" style="width:${(dueUrgent/dueDiv)*100}%;background:#ef4444"></div>` : ''}
+          ${dueWeek ? `<div class="due-seg" style="width:${(dueWeek/dueDiv)*100}%;background:#fb923c"></div>` : ''}
+          ${dueMonth ? `<div class="due-seg" style="width:${(dueMonth/dueDiv)*100}%;background:#facc15"></div>` : ''}
+          ${dueLater ? `<div class="due-seg" style="width:${(dueLater/dueDiv)*100}%;background:#ffffff"></div>` : ''}
+        </div>
+        <div class="due-legend">
+          <span><i class="legend-dot" style="background:#ef4444"></i>≤1d: ${dueUrgent}</span>
+          <span><i class="legend-dot" style="background:#fb923c"></i>2-4d: ${dueWeek}</span>
+          <span><i class="legend-dot" style="background:#facc15"></i>30d: ${dueMonth}</span>
+          <span><i class="legend-dot" style="background:#ffffff"></i>+30d: ${dueLater}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <div class="chart-title">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"></rect><rect x="10" y="7" width="4" height="14" rx="1"></rect><rect x="17" y="3" width="4" height="18" rx="1"></rect></svg>
+          Carga y Críticos P1 por Frente
+        </div>
+        <span class="chart-sub">ACTIVOS vs P1</span>
+      </div>
+      <div class="vbar-chart">${wsColsHtml}</div>
+    </div>
+  `;
 }
 
 /* ==================== RENDER: MASTER LIST ==================== */
