@@ -891,20 +891,22 @@
     backdrop-filter: blur(24px) saturate(145%);
     -webkit-backdrop-filter: blur(24px) saturate(145%);
     border-left: 1px solid var(--border-strong);
-    width: 100%; max-width: 620px; height: 100vh;
+    width: 100%; max-width: min(860px, 96vw); height: 100vh;
     display: flex; flex-direction: column;
     box-shadow: -20px 0 60px rgba(0, 0, 0, 0.72);
     animation: slideLeft 0.18s ease;
+    transition: max-width 0.2s ease;
   }
+  .drawer.expanded { max-width: min(1240px, 98vw); }
   @keyframes slideLeft { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
   .drawer-head {
-    padding: 15px 20px; border-bottom: 1px solid var(--border);
+    padding: 15px 22px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: grid; gap: 15px; align-content: start; }
+  .drawer-body { padding: 18px 22px; overflow-y: auto; flex: 1; display: grid; gap: 15px; align-content: start; }
   .drawer-foot {
-    padding: 13px 20px; border-top: 1px solid var(--border);
+    padding: 13px 22px; border-top: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
 
@@ -913,7 +915,30 @@
   .field { display: flex; flex-direction: column; gap: 5px; }
   .field.full { grid-column: 1 / -1; }
   .field label { font-size: 10px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
-  .textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+  .textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+  .textarea-desc {
+    min-height: 280px;
+    padding: 13px 15px;
+    font-size: 13.5px;
+    line-height: 1.68;
+    resize: vertical;
+  }
+  .drawer.expanded .textarea-desc { min-height: 52vh; }
+  .desc-label-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .desc-meta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-muted);
+  }
+  .draft-pill {
+    display: none; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    background: rgba(250, 204, 21, 0.1);
+    color: var(--accent); font-size: 10px; font-family: var(--mono);
+  }
+  .draft-pill.show { display: inline-flex; }
 
   .sub-edit-list { display: grid; gap: 5px; margin-top: 6px; }
   .sub-edit-item {
@@ -1378,13 +1403,17 @@
 
 <!-- ==================== SLIDE-OVER DRAWER CREAR / EDITAR ==================== -->
 <div class="drawer-backdrop" id="taskDrawerBackdrop">
-  <aside class="drawer" role="dialog" aria-modal="true">
+  <aside class="drawer" id="taskDrawerPanel" role="dialog" aria-modal="true">
     <div class="drawer-head">
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <h3 id="modalTitle" style="font-size:14.5px;font-weight:500;letter-spacing:-0.015em;">Detalle del Pendiente</h3>
         <span id="modalIdBadge" class="task-id"></span>
+        <span id="draftStatusPill" class="draft-pill">Borrador guardado</span>
       </div>
-      <button class="btn btn-sm" id="btnCloseModal">Cerrar</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn btn-sm" id="btnExpandDrawer" type="button" title="Ampliar ventana para redactar requerimientos extensos">⤢ Ampliar</button>
+        <button class="btn btn-sm" id="btnCloseModal" type="button">Cerrar</button>
+      </div>
     </div>
 
     <div class="drawer-body">
@@ -1439,8 +1468,14 @@
         </div>
 
         <div class="field full">
-          <label>Descripción / Contexto</label>
-          <textarea id="fDescription" class="textarea" placeholder="Detalle, entregable esperado o acuerdos clave..."></textarea>
+          <div class="desc-label-row">
+            <label for="fDescription">Descripción / Levantamiento de Requerimientos</label>
+            <div class="desc-meta">
+              <span id="descStats">0 palabras · 0 caracteres</span>
+              <span style="opacity:.75;">Ctrl+S para guardar</span>
+            </div>
+          </div>
+          <textarea id="fDescription" class="textarea textarea-desc" rows="12" placeholder="Escribe aquí el levantamiento completo, alcance, requerimientos, acuerdos clave o entregables..."></textarea>
         </div>
 
         <div class="field full" style="display:flex;flex-direction:row;gap:18px;flex-wrap:wrap;">
@@ -1758,6 +1793,7 @@ async function saveState(opts = {}) {
       toast('Guardado en respaldo local (pendiente de subir a Supabase).');
     }
   } else {
+    setPendingSync(true);
     updateSyncBadge();
   }
 }
@@ -2172,8 +2208,12 @@ async function pullFromSupabase(opts = {}) {
   }
 }
 
+function isDrawerOpen() {
+  return !!document.getElementById('taskDrawerBackdrop')?.classList.contains('open');
+}
+
 function scheduleRealtimePull(notifyRemote = true) {
-  if (activeCloudWrites > 0 || editingTaskId) {
+  if (activeCloudWrites > 0 || editingTaskId || isDrawerOpen()) {
     pendingRealtimeRefresh = true;
     return;
   }
@@ -3336,7 +3376,79 @@ function handleQuickCapture() {
   toast(`Agregado rápido: ${newTask.id}`);
 }
 
-/* ==================== SLIDE-OVER DRAWER LOGIC ==================== */
+/* ==================== SLIDE-OVER DRAWER LOGIC + AUTO-DRAFT ==================== */
+const DRAWER_DRAFT_KEY = 'centro_pendientes_drawer_draft_v1';
+const DRAWER_EXPANDED_KEY = 'centro_drawer_expanded_v1';
+let drawerDirty = false;
+let drawerDraftTimer = null;
+
+function updateDescStats() {
+  const txt = document.getElementById('fDescription')?.value || '';
+  const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  const el = document.getElementById('descStats');
+  if (el) el.textContent = `${words.toLocaleString('es-MX')} palabras · ${txt.length.toLocaleString('es-MX')} caracteres`;
+}
+
+function setDraftPill(text, show) {
+  const pill = document.getElementById('draftStatusPill');
+  if (!pill) return;
+  if (text) pill.textContent = text;
+  pill.classList.toggle('show', !!show);
+}
+
+function readDrawerDraft() {
+  try {
+    const raw = localStorage.getItem(DRAWER_DRAFT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function clearDrawerDraft() {
+  clearTimeout(drawerDraftTimer);
+  try { localStorage.removeItem(DRAWER_DRAFT_KEY); } catch (e) {}
+  drawerDirty = false;
+  setDraftPill('', false);
+}
+
+function persistDrawerDraftNow() {
+  if (!isDrawerOpen()) return;
+  const draft = {
+    taskId: editingTaskId || '__NEW__',
+    title: document.getElementById('fTitle').value,
+    workspace: document.getElementById('fWorkspace').value,
+    priority: document.getElementById('fPriority').value,
+    status: document.getElementById('fStatus').value,
+    dueDate: document.getElementById('fDueDate').value,
+    people: document.getElementById('fPeople').value,
+    tags: document.getElementById('fTags').value,
+    description: document.getElementById('fDescription').value,
+    isWeeklyGoal: document.getElementById('fWeeklyGoal').checked,
+    pinnedToday: document.getElementById('fPinnedToday').checked,
+    subtasks: modalDraftSubs,
+    logs: modalDraftLogs,
+    savedAt: Date.now()
+  };
+  try { localStorage.setItem(DRAWER_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+  const hhmm = new Date().toTimeString().slice(0, 5);
+  setDraftPill(`Borrador local · ${hhmm}`, true);
+}
+
+function markDrawerDirty() {
+  if (!isDrawerOpen()) return;
+  drawerDirty = true;
+  updateDescStats();
+  clearTimeout(drawerDraftTimer);
+  drawerDraftTimer = setTimeout(persistDrawerDraftNow, 250);
+}
+
+function applyDrawerExpanded(expanded) {
+  const panel = document.getElementById('taskDrawerPanel');
+  const btn = document.getElementById('btnExpandDrawer');
+  if (panel) panel.classList.toggle('expanded', !!expanded);
+  if (btn) btn.textContent = expanded ? '⤡ Vista normal' : '⤢ Ampliar';
+  try { localStorage.setItem(DRAWER_EXPANDED_KEY, expanded ? '1' : '0'); } catch (e) {}
+}
+
 function openDrawer(taskId = null, prefillDate = '') {
   editingTaskId = taskId;
   const isNew = !taskId;
@@ -3349,32 +3461,54 @@ function openDrawer(taskId = null, prefillDate = '') {
   } : state.tasks.find(x => x.id === taskId);
   if (!t) return;
 
+  const draft = readDrawerDraft();
+  const targetKey = isNew ? '__NEW__' : taskId;
+  let useDraft = false;
+  if (draft && draft.taskId === targetKey && (draft.title || draft.description)) {
+    const diff = (draft.title || '') !== (t.title || '') || (draft.description || '') !== (t.description || '');
+    if (diff) {
+      useDraft = confirm('Se encontró un borrador local sin guardar para este pendiente. ¿Deseas recuperarlo ahora?');
+      if (!useDraft) clearDrawerDraft();
+    }
+  }
+
   document.getElementById('modalTitle').textContent = isNew ? 'Nuevo Pendiente' : 'Detalle y Seguimiento';
   document.getElementById('modalIdBadge').textContent = isNew ? 'NUEVO' : t.id;
-  document.getElementById('fTitle').value = t.title || '';
-  document.getElementById('fWorkspace').value = t.workspace || 'COBALTO';
-  document.getElementById('fPriority').value = t.priority || 'P2';
-  document.getElementById('fStatus').value = t.status || 'todo';
-  document.getElementById('fDueDate').value = t.dueDate || '';
-  document.getElementById('fPeople').value = (t.people || []).join(', ');
-  document.getElementById('fTags').value = (t.tags || []).join(', ');
-  document.getElementById('fDescription').value = t.description || '';
-  document.getElementById('fWeeklyGoal').checked = !!t.isWeeklyGoal;
-  document.getElementById('fPinnedToday').checked = !!t.pinnedToday;
+  document.getElementById('fTitle').value = useDraft ? (draft.title || '') : (t.title || '');
+  document.getElementById('fWorkspace').value = useDraft ? (draft.workspace || 'COBALTO') : (t.workspace || 'COBALTO');
+  document.getElementById('fPriority').value = useDraft ? (draft.priority || 'P2') : (t.priority || 'P2');
+  document.getElementById('fStatus').value = useDraft ? (draft.status || 'todo') : (t.status || 'todo');
+  document.getElementById('fDueDate').value = useDraft ? (draft.dueDate || '') : (t.dueDate || '');
+  document.getElementById('fPeople').value = useDraft ? (draft.people || '') : (t.people || []).join(', ');
+  document.getElementById('fTags').value = useDraft ? (draft.tags || '') : (t.tags || []).join(', ');
+  document.getElementById('fDescription').value = useDraft ? (draft.description || '') : (t.description || '');
+  document.getElementById('fWeeklyGoal').checked = useDraft ? !!draft.isWeeklyGoal : !!t.isWeeklyGoal;
+  document.getElementById('fPinnedToday').checked = useDraft ? !!draft.pinnedToday : !!t.pinnedToday;
   document.getElementById('btnDeleteTask').style.display = isNew ? 'none' : 'inline-flex';
 
-  modalDraftSubs = deepClone(t.subtasks || []);
-  modalDraftLogs = deepClone(t.logs || []);
+  modalDraftSubs = deepClone(useDraft && Array.isArray(draft.subtasks) ? draft.subtasks : (t.subtasks || []));
+  modalDraftLogs = deepClone(useDraft && Array.isArray(draft.logs) ? draft.logs : (t.logs || []));
   renderModalSubs();
   renderModalLogs();
 
+  drawerDirty = useDraft;
+  setDraftPill(useDraft ? 'Borrador recuperado · sin guardar' : '', useDraft);
+  applyDrawerExpanded(localStorage.getItem(DRAWER_EXPANDED_KEY) === '1');
+  updateDescStats();
+
   document.getElementById('taskDrawerBackdrop').classList.add('open');
-  setTimeout(() => document.getElementById('fTitle').focus(), 40);
+  setTimeout(() => document.getElementById(isNew ? 'fTitle' : 'fDescription').focus(), 40);
 }
 
-function closeDrawer() {
+function closeDrawer(force = false) {
+  if (!isDrawerOpen()) return;
+  if (!force && drawerDirty) {
+    const ok = confirm('Tienes cambios sin guardar en este pendiente (tu borrador quedó respaldado localmente). ¿Cerrar sin guardar en Supabase?');
+    if (!ok) return;
+  }
   document.getElementById('taskDrawerBackdrop').classList.remove('open');
   editingTaskId = null;
+  if (force) clearDrawerDraft();
   if (pendingRealtimeRefresh && activeCloudWrites === 0) {
     pendingRealtimeRefresh = false;
     scheduleRealtimePull(true);
@@ -3415,7 +3549,7 @@ function addModalSub() {
   const text = txtEl.value.trim();
   if (!text) return;
   modalDraftSubs.push({ id: 's' + Date.now() + Math.floor(Math.random()*99), text, done: false, group: grpEl.value.trim() });
-  txtEl.value = ''; renderModalSubs(); txtEl.focus();
+  txtEl.value = ''; renderModalSubs(); markDrawerDirty(); txtEl.focus();
 }
 
 function addModalLog() {
@@ -3425,7 +3559,7 @@ function addModalLog() {
   const now = new Date();
   const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${now.toTimeString().slice(0,5)}`;
   modalDraftLogs.push({ date: stamp, text });
-  inp.value = ''; renderModalLogs();
+  inp.value = ''; renderModalLogs(); markDrawerDirty();
 }
 
 function saveModalTask() {
@@ -3457,7 +3591,8 @@ function saveModalTask() {
     expandedTasks.add(payload.id);
     toast(`Creado: ${payload.id}`);
   }
-  closeDrawer();
+  clearDrawerDraft();
+  closeDrawer(true);
   saveState({ sync: { type: 'task_full', taskId: payload.id } });
 }
 
@@ -3467,7 +3602,8 @@ function deleteModalTask() {
   if (!removed || !confirm(`¿Eliminar el pendiente ${editingTaskId}?`)) return;
   const removedDbId = removed.dbId;
   state.tasks = state.tasks.filter(x => x.id !== editingTaskId);
-  closeDrawer();
+  clearDrawerDraft();
+  closeDrawer(true);
   saveState({ sync: { type: 'delete_task', taskId: removed.id, dbId: removedDbId } });
   toast(`Eliminado: ${removed.id}`, () => {
     delete removed.dbId;
@@ -3602,15 +3738,30 @@ document.getElementById('btnCalNext').addEventListener('click', () => { calMonth
 document.getElementById('btnCalToday').addEventListener('click', () => { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); renderCalendar(); });
 
 document.getElementById('btnNewTask').addEventListener('click', () => openDrawer(null));
-document.getElementById('btnCloseModal').addEventListener('click', closeDrawer);
-document.getElementById('btnCancelModal').addEventListener('click', closeDrawer);
+document.getElementById('btnExpandDrawer').addEventListener('click', () => {
+  const panel = document.getElementById('taskDrawerPanel');
+  applyDrawerExpanded(!panel.classList.contains('expanded'));
+});
+document.getElementById('btnCloseModal').addEventListener('click', () => closeDrawer(false));
+document.getElementById('btnCancelModal').addEventListener('click', () => closeDrawer(false));
 document.getElementById('btnSaveTask').addEventListener('click', saveModalTask);
 document.getElementById('btnDeleteTask').addEventListener('click', deleteModalTask);
 document.getElementById('btnAddSubModal').addEventListener('click', addModalSub);
 document.getElementById('btnAddLogModal').addEventListener('click', addModalLog);
 document.getElementById('mNewSubText').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addModalSub(); } });
 document.getElementById('mNewLogText').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addModalLog(); } });
-document.getElementById('taskDrawerBackdrop').addEventListener('click', e => { if (e.target.id === 'taskDrawerBackdrop') closeDrawer(); });
+['fTitle','fWorkspace','fPriority','fStatus','fDueDate','fPeople','fTags','fDescription','fWeeklyGoal','fPinnedToday'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', markDrawerDirty);
+  el.addEventListener('change', markDrawerDirty);
+});
+document.getElementById('taskDrawerBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'taskDrawerBackdrop') {
+    if (drawerDirty) { toast('Tienes texto sin guardar: usa «Guardar Cambios» o «Cancelar».'); return; }
+    closeDrawer(false);
+  }
+});
 
 document.getElementById('syncPill').addEventListener('click', openAuthModal);
 document.getElementById('syncPill').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAuthModal(); } });
@@ -3716,7 +3867,12 @@ document.getElementById('btnGlassMode').addEventListener('click', () => { glassI
 applyGlassMode(false);
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeDrawer(); closeAuthModal(); closeTeamModal(); dd.classList.remove('open'); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && isDrawerOpen()) {
+    e.preventDefault();
+    saveModalTask();
+    return;
+  }
+  if (e.key === 'Escape') { closeDrawer(false); closeAuthModal(); closeTeamModal(); dd.classList.remove('open'); }
   const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
   if (e.key === '/' && !typing) { e.preventDefault(); document.getElementById('globalSearch').focus(); }
   if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !typing) { e.preventDefault(); openDrawer(null); }
