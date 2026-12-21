@@ -1193,7 +1193,7 @@
   </div>
 
   <div class="top-actions">
-    <button class="btn btn-gold" id="btnOpenReqIntake" title="Levantar nuevo requerimiento o mejora para el ERP COBALTO (NAIA)">
+    <button class="btn btn-gold" id="btnOpenReqIntake" style="display:none;" title="Levantar nuevo requerimiento o mejora para el ERP COBALTO (exclusivo NAIA)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M12 11v6M9 14h6"></path></svg>
       Levantamiento de Requerimiento
     </button>
@@ -1286,7 +1286,7 @@
       <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
       Plan 2026 <span class="badge-mini" id="tabPlanPct">0%</span>
     </button>
-    <button class="nav-tab" data-view="requirements" id="navTabRequirements">
+    <button class="nav-tab" data-view="requirements" id="navTabRequirements" style="display:none;">
       <svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>
       Requerimientos ERP <span class="badge-mini" id="tabCountReqs">0</span>
     </button>
@@ -2793,6 +2793,27 @@ function updateOwnerUI() {
   if (cBtn) cBtn.style.display = show ? 'inline-flex' : 'none';
 }
 
+function canShowRequirements() {
+  const allowed = new Set((state.workspaces || []).map(w => w.id));
+  const hasNaia = !cloudUser || allowed.has('NAIA');
+  return hasNaia && activeWorkspace === 'NAIA';
+}
+
+function updateRequirementsVisibility() {
+  const show = canShowRequirements();
+  const reqBtn = document.getElementById('btnOpenReqIntake');
+  const reqTab = document.getElementById('navTabRequirements');
+  if (reqBtn) reqBtn.style.display = show ? 'inline-flex' : 'none';
+  if (reqTab) reqTab.style.display = show ? 'inline-flex' : 'none';
+  if (!show && currentView === 'requirements') {
+    currentView = 'dashboard';
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === 'dashboard'));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-dashboard'));
+    const qc = document.getElementById('quickCaptureBar');
+    if (qc) qc.style.display = 'flex';
+  }
+}
+
 function syncWorkspaceControlsVisibility() {
   const allowed = new Set((state.workspaces || []).map(w => w.id));
   document.querySelectorAll('#wsPills .ws-pill').forEach(btn => {
@@ -2802,12 +2823,11 @@ function syncWorkspaceControlsVisibility() {
   });
   if (activeWorkspace !== 'ALL' && !allowed.has(activeWorkspace)) {
     activeWorkspace = allowed.size === 1 ? [...allowed][0] : 'ALL';
+  } else if (allowed.size === 1) {
+    activeWorkspace = [...allowed][0];
   }
-  const canUseNaia = !cloudUser || allowed.has('NAIA');
-  const reqBtn = document.getElementById('btnOpenReqIntake');
-  const reqTab = document.getElementById('navTabRequirements');
-  if (reqBtn) reqBtn.style.display = canUseNaia ? 'inline-flex' : 'none';
-  if (reqTab) reqTab.style.display = canUseNaia ? 'inline-flex' : 'none';
+  document.querySelectorAll('#wsPills .ws-pill').forEach(b => b.classList.toggle('active', b.dataset.ws === activeWorkspace));
+  updateRequirementsVisibility();
 }
 
 function setTeamMessage(text, kind) {
@@ -3167,6 +3187,7 @@ function renderAll() {
   renderCalendar();
   renderMatrix();
   renderPlan2026();
+  updateRequirementsVisibility();
   renderRequirementsView();
 }
 
@@ -3756,6 +3777,10 @@ function renderPlan2026() {
 
 /* ==================== INTERACTIONS ==================== */
 function switchView(viewName) {
+  if (viewName === 'requirements' && !canShowRequirements()) {
+    toast('Requerimientos ERP es exclusivo del apartado NAIA.');
+    return;
+  }
   currentView = viewName;
   document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
@@ -3767,6 +3792,11 @@ function setWorkspace(ws) {
   activeWorkspace = ws;
   document.querySelectorAll('.ws-pill').forEach(b => b.classList.toggle('active', b.dataset.ws === ws));
   if (ws !== 'ALL') document.getElementById('qcWorkspace').value = ws;
+  if (ws !== 'NAIA') {
+    closeReqExportModal();
+    closeReqLightbox();
+  }
+  updateRequirementsVisibility();
   renderAll();
 }
 
@@ -5002,6 +5032,10 @@ async function renderReqUpdates(req) {
 }
 
 async function openReqDrawer(reqCode = null, focusUpdates = false) {
+  if (!canShowRequirements()) {
+    toast('El Levantamiento de Requerimiento es exclusivo del apartado NAIA.');
+    return;
+  }
   const existing = reqCode ? reqItems.find(r => r.code === reqCode) : null;
   const isNew = !existing;
   editingReqId = existing ? existing.code : null;
