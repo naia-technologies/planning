@@ -988,6 +988,176 @@
     .panel, .task-card, .kpi-card { background: #fff !important; color: #111 !important; border: 1px solid #d4d4d8 !important; box-shadow: none !important; break-inside: avoid; }
     .task-title, .panel-title, .kpi-val { color: #000 !important; text-shadow: none !important; }
   }
+
+  /* ==================== LEVANTAMIENTO DE REQUERIMIENTOS ERP (NAIA) ==================== */
+  .req-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 14px;
+    backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-shadow);
+  }
+  .req-hero-title { font-size: 16px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 9px; }
+  .req-hero-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; max-width: 740px; line-height: 1.45; }
+
+  .req-kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 820px) { .req-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .req-list { display: grid; gap: 11px; }
+  .req-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 18px; display: grid; gap: 10px;
+    backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-shadow);
+    transition: border-color 0.16s ease, transform 0.14s ease;
+    border-left: 3px solid var(--accent);
+  }
+  .req-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .req-card.st-completado { border-left-color: #ffffff; opacity: 0.92; }
+  .req-card.st-con_ajustes { border-left-color: var(--p1); }
+  .req-card.st-listo_claude { border-left-color: var(--accent); }
+  .req-card.st-en_desarrollo, .req-card.st-en_pruebas { border-left-color: var(--cobalto); }
+
+  .req-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .req-card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .req-code {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    padding: 2px 7px; border-radius: 5px;
+    background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff;
+  }
+  .req-rev {
+    font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 5px;
+    background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.32); color: var(--accent);
+  }
+  .req-pill {
+    font-size: 10.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text-soft);
+  }
+  .req-pill.st-levantado { border-color: rgba(255,255,255,0.28); color: #ffffff; }
+  .req-pill.st-en_analisis { border-color: rgba(250,204,21,0.38); background: rgba(250,204,21,0.12); color: var(--accent); }
+  .req-pill.st-listo_claude { border-color: rgba(250,204,21,0.55); background: rgba(250,204,21,0.18); color: var(--accent); }
+  .req-pill.st-en_desarrollo, .req-pill.st-en_pruebas { border-color: rgba(251,146,60,0.48); background: rgba(249,115,22,0.16); color: var(--cobalto); }
+  .req-pill.st-con_ajustes { border-color: rgba(239,68,68,0.50); background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .req-pill.st-completado { border-color: rgba(255,255,255,0.50); background: rgba(255,255,255,0.16); color: #ffffff; }
+
+  .req-card-title { font-size: 14.5px; font-weight: 500; color: var(--text); cursor: pointer; line-height: 1.35; }
+  .req-card-title:hover { color: var(--accent); }
+  .req-card-route {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--text-soft);
+  }
+  .req-card-route strong { color: var(--cobalto); font-weight: 500; }
+  .req-card-excerpt {
+    font-size: 12.5px; color: var(--text-muted); line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .req-card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-top: 8px; border-top: 1px solid var(--border-subtle);
+  }
+  .req-card-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--text-muted); font-family: var(--mono); }
+  .req-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .req-drawer { max-width: min(980px, 96vw); }
+  .req-drawer.expanded { max-width: min(1280px, 98vw); }
+  .req-section-box {
+    background: rgba(12, 16, 26, 0.56); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 12px;
+  }
+  .req-section-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .req-section-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--accent); display: flex; align-items: center; gap: 7px;
+  }
+  .req-section-hint { font-size: 11px; color: var(--text-muted); }
+
+  .notify-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .notify-chip {
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-soft);
+    transition: all 0.14s ease; user-select: none;
+  }
+  .notify-chip:hover { border-color: var(--border-strong); color: #ffffff; }
+  .notify-chip.active {
+    border-color: rgba(251, 146, 60, 0.65); background: rgba(249, 115, 22, 0.22);
+    color: #ffffff; font-weight: 500;
+  }
+
+  .img-dropzone {
+    border: 1.5px dashed rgba(250, 204, 21, 0.38); border-radius: var(--radius);
+    background: rgba(250, 204, 21, 0.04); padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .img-dropzone:hover, .img-dropzone.dragover {
+    border-color: var(--accent); background: rgba(250, 204, 21, 0.10);
+  }
+  .img-gallery {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px;
+  }
+  .img-card {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .img-thumb-wrap {
+    position: relative; aspect-ratio: 16 / 10; background: #04060b; cursor: zoom-in; overflow: hidden;
+  }
+  .img-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-card-body { padding: 8px; display: grid; gap: 6px; }
+  .img-caption-in {
+    width: 100%; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+    border-radius: 5px; padding: 5px 7px; font-size: 11px; color: var(--text); outline: none;
+  }
+  .img-caption-in:focus { border-color: var(--accent); }
+  .img-card-btns { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+
+  .req-complete-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 15px; border-radius: var(--radius);
+    border: 1px solid rgba(250, 204, 21, 0.35); background: rgba(250, 204, 21, 0.08);
+  }
+  .req-complete-bar.is-done {
+    border-color: rgba(255, 255, 255, 0.42); background: rgba(255, 255, 255, 0.10);
+  }
+  .req-updates-list { display: grid; gap: 9px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+  .req-update-item {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-left: 3px solid var(--cobalto); border-radius: 7px; padding: 10px 12px; display: grid; gap: 6px;
+  }
+  .req-update-item.ut-completado { border-left-color: #ffffff; }
+  .req-update-item.ut-ajuste, .req-update-item.ut-reabierto { border-left-color: var(--p1); }
+  .req-update-item.ut-nueva_actualizacion { border-left-color: var(--accent); }
+  .req-update-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 11px; color: var(--text-muted);
+  }
+  .req-update-body { font-size: 12.5px; color: var(--text-soft); white-space: pre-wrap; line-height: 1.55; }
+  .req-update-imgs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .req-update-imgs img {
+    height: 64px; width: auto; max-width: 120px; object-fit: cover;
+    border-radius: 5px; border: 1px solid var(--border); cursor: zoom-in;
+  }
+
+  .req-export-modal { width: 100%; max-width: 960px; max-height: 92vh; display: flex; flex-direction: column; }
+  .req-export-body { padding: 16px 20px; overflow-y: auto; display: grid; gap: 14px; }
+  .req-prompt-preview {
+    width: 100%; min-height: 340px; max-height: 50vh;
+    background: rgba(4, 6, 12, 0.86); border: 1px solid var(--border-strong); border-radius: 8px;
+    padding: 14px 16px; color: var(--text-soft); font-family: var(--mono); font-size: 11.8px; line-height: 1.6;
+    resize: vertical; outline: none;
+  }
+  .req-lightbox {
+    position: fixed; inset: 0; z-index: 250; background: rgba(2, 4, 8, 0.90);
+    backdrop-filter: blur(8px); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+  }
+  .req-lightbox.open { display: flex; }
+  .req-lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
+  .req-lightbox-bar { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text-soft); font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -1023,6 +1193,11 @@
   </div>
 
   <div class="top-actions">
+    <button class="btn btn-gold" id="btnOpenReqIntake" title="Levantar nuevo requerimiento o mejora para el ERP COBALTO (NAIA)">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M12 11v6M9 14h6"></path></svg>
+      Levantamiento de Requerimiento
+    </button>
+
     <button class="btn btn-primary" id="btnNewTask" title="Nuevo pendiente (tecla N)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
       Nuevo
@@ -1110,6 +1285,10 @@
     <button class="nav-tab" data-view="plan2026">
       <svg class="ico" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
       Plan 2026 <span class="badge-mini" id="tabPlanPct">0%</span>
+    </button>
+    <button class="nav-tab" data-view="requirements" id="navTabRequirements">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>
+      Requerimientos ERP <span class="badge-mini" id="tabCountReqs">0</span>
     </button>
   </nav>
 
@@ -1399,6 +1578,63 @@
     </div>
   </section>
 
+  <!-- ========== VIEW 7: LEVANTAMIENTO DE REQUERIMIENTOS ERP (NAIA) ========== -->
+  <section id="view-requirements" class="view">
+    <div class="req-hero">
+      <div>
+        <div class="req-hero-title">
+          <svg class="ico" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>
+          Centro de Levantamiento de Requerimientos · ERP COBALTO (NAIA)
+        </div>
+        <div class="req-hero-sub">
+          Captura estructurada en campo por departamento y módulo (con capturas de pantalla, notificaciones cruzadas y criterios de prueba), exportación lista para Claude e historial continuo de ajustes y nuevas versiones sobre la misma tarjeta.
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-gold" id="btnNewReqHero" type="button">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+          Levantamiento de Requerimiento
+        </button>
+      </div>
+    </div>
+
+    <div class="req-kpi-grid" id="reqKpiGrid"></div>
+
+    <div class="filters-bar" id="reqFiltersBar">
+      <select id="reqFilterDept" class="select">
+        <option value="ALL">Departamento: Todos</option>
+      </select>
+      <select id="reqFilterModule" class="select">
+        <option value="ALL">Módulo ERP: Todos</option>
+      </select>
+      <select id="reqFilterType" class="select">
+        <option value="ALL">Tipo: Todos</option>
+      </select>
+      <select id="reqFilterStatus" class="select">
+        <option value="OPEN">Estatus: Activos / Con ajustes</option>
+        <option value="ALL">Estatus: Todos</option>
+        <option value="levantado">Levantado</option>
+        <option value="en_analisis">En análisis</option>
+        <option value="listo_claude">Listo para Claude</option>
+        <option value="en_desarrollo">En desarrollo</option>
+        <option value="en_pruebas">En pruebas</option>
+        <option value="con_ajustes">Con ajustes</option>
+        <option value="completado">Completados</option>
+      </select>
+      <select id="reqFilterPriority" class="select">
+        <option value="ALL">Prioridad: Todas</option>
+        <option value="P1">P1 · Crítico</option>
+        <option value="P2">P2 · Alta</option>
+        <option value="P3">P3 · Media</option>
+        <option value="P4">P4 · Estratégico</option>
+      </select>
+      <input type="search" id="reqSearchInput" class="input" style="max-width:240px;" placeholder="Buscar REQ, módulo, ventana...">
+      <button class="btn btn-sm" id="btnClearReqFilters" style="display:none;margin-left:auto;">Limpiar filtros</button>
+    </div>
+
+    <div id="reqCardsList" class="req-list"></div>
+  </section>
+
 </main>
 
 <!-- ==================== SLIDE-OVER DRAWER CREAR / EDITAR ==================== -->
@@ -1640,6 +1876,262 @@
         <div class="team-list" id="teamMembersList"></div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ==================== SLIDE-OVER DRAWER: LEVANTAMIENTO DE REQUERIMIENTO ==================== -->
+<div class="drawer-backdrop" id="reqDrawerBackdrop">
+  <aside class="drawer req-drawer" id="reqDrawerPanel" role="dialog" aria-modal="true" aria-labelledby="reqDrawerTitle">
+    <div class="drawer-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3 id="reqDrawerTitle" style="font-size:15px;font-weight:500;letter-spacing:-0.015em;">Levantamiento de Requerimiento · ERP COBALTO</h3>
+        <span id="reqDrawerCodeBadge" class="req-code">NUEVO</span>
+        <span id="reqDrawerRevBadge" class="req-rev" style="display:none;">v1</span>
+        <span id="reqDraftPill" class="draft-pill">Borrador guardado</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-gold" id="btnReqExportFromDrawer" type="button" style="display:none;" title="Generar resumen completo + imágenes para Claude">Exportar a Claude</button>
+        <button class="btn btn-sm" id="btnExpandReqDrawer" type="button">⤢ Ampliar</button>
+        <button class="btn btn-sm" id="btnCloseReqDrawer" type="button">Cerrar</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="reqDrawerBody">
+      <!-- BARRA DE COMPLETADO (SOLO EN TARJETAS GUARDADAS) -->
+      <div class="req-complete-bar" id="reqCompleteBar" style="display:none;">
+        <div>
+          <div id="reqCompleteTitle" style="font-size:13px;font-weight:500;color:var(--text);">Requerimiento en curso</div>
+          <div id="reqCompleteSub" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Cuando lo implementes en el ERP, márcalo como completado y sigue registrando ajustes o nuevas versiones debajo.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btnToggleReqComplete" type="button">✓ Marcar como Completado</button>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1: IDENTIFICACIÓN Y UBICACIÓN EN EL ERP -->
+      <div class="req-section-box">
+        <div class="req-section-head">
+          <div class="req-section-title">1 · Identificación y Ubicación en ERP COBALTO</div>
+          <span class="req-section-hint">Define quién lo solicita, en qué módulo y ventana exacta aplica</span>
+        </div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="rfTitle">Título claro del requerimiento / mejora *</label>
+            <input type="text" id="rfTitle" class="input" placeholder="Ej. Agregar botón de alerta de faltante de vidrio antes de liberar a Corte">
+          </div>
+          <div class="field">
+            <label for="rfType">Tipo de requerimiento</label>
+            <select id="rfType" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="rfPriority">Prioridad</label>
+            <select id="rfPriority" class="select">
+              <option value="P1">P1 · Crítico / Bloquea operación</option>
+              <option value="P2" selected>P2 · Alta / Impacto fuerte esta semana</option>
+              <option value="P3">P3 · Media / Mejora importante</option>
+              <option value="P4">P4 · Estratégico / Evolución</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rfDept">Departamento que lo solicita *</label>
+            <select id="rfDept" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="rfModule">Módulo destino del ERP *</label>
+            <select id="rfModule" class="select"></select>
+          </div>
+          <div class="field full">
+            <label for="rfScreen">Ventana, pestaña, tarjeta o botón exacto</label>
+            <input type="text" id="rfScreen" class="input" placeholder="Ej. Almacén › Tablero de Surtido › Ficha de orden › Botón Entrega parcial">
+          </div>
+          <div class="field">
+            <label for="rfRequestedBy">Persona del departamento que lo pidió</label>
+            <input type="text" id="rfRequestedBy" class="input" placeholder="Ej. Eduardo / Jefe de Almacén">
+          </div>
+          <div class="field">
+            <label for="rfCapturedBy">Ingeniero que levantó el requerimiento</label>
+            <input type="text" id="rfCapturedBy" class="input" placeholder="Ej. Ing. Joseph / Ing. Jonantan">
+          </div>
+          <div class="field">
+            <label for="rfStatus">Estatus del flujo</label>
+            <select id="rfStatus" class="select">
+              <option value="levantado">Levantado (en campo)</option>
+              <option value="en_analisis">En análisis técnico</option>
+              <option value="listo_claude">Listo para integrar en Claude</option>
+              <option value="en_desarrollo">En desarrollo (ERP)</option>
+              <option value="en_pruebas">En pruebas con departamento</option>
+              <option value="con_ajustes">Con ajustes / Nueva iteración</option>
+              <option value="completado">Completado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rfRelatedFiles">Archivos del ERP involucrados (auto-sugeridos para Claude)</label>
+            <input type="text" id="rfRelatedFiles" class="input" style="font-family:var(--mono);font-size:11.5px;" placeholder="Ej. cobalto-almacen-surtido.js, PROYECTOS.html">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: DETALLE FUNCIONAL Y VALOR -->
+      <div class="req-section-box">
+        <div class="req-section-head">
+          <div class="req-section-title">2 · Definición Completa del Requerimiento</div>
+          <span class="req-section-hint" id="rfDetailStats">0 palabras · Ctrl+S para guardar</span>
+        </div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="rfCurrentProblem">Situación actual / Problema detectado durante las pruebas</label>
+            <textarea id="rfCurrentProblem" class="textarea" rows="3" placeholder="¿Qué pasa hoy en el ERP o qué falta al probar con el departamento?"></textarea>
+          </div>
+          <div class="field full">
+            <label for="rfDetail">Explicación detallada del requerimiento (qué debe hacer exactamente paso a paso) *</label>
+            <textarea id="rfDetail" class="textarea textarea-desc" rows="9" placeholder="Describe con todo detalle el flujo esperado: botones, comportamiento, reglas de negocio, validaciones, estados, textos o cálculos..."></textarea>
+          </div>
+          <div class="field full">
+            <label for="rfBenefit">¿En qué ayudará? (Beneficio operativo / problema que elimina)</label>
+            <textarea id="rfBenefit" class="textarea" rows="3" placeholder="Ej. Evita paros en Corte por falta de material, reduce tiempos muertos y elimina capturas duplicadas en Excel..."></textarea>
+          </div>
+          <div class="field full">
+            <label for="rfAffectedFields">Datos, campos, fórmulas, catálogos o integraciones necesarias</label>
+            <textarea id="rfAffectedFields" class="textarea" rows="3" placeholder="Ej. Leer folioProyecto y estatus de vidrio, agregar campo 'motivo' obligatorio, calcular m² totales y guardar en cobalto_planeacion_v1..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: NOTIFICACIONES CRUZADAS, PERMISOS Y PRUEBAS -->
+      <div class="req-section-box">
+        <div class="req-section-head">
+          <div class="req-section-title">3 · Notificaciones a Otros Departamentos, Permisos y Validación</div>
+          <span class="req-section-hint">Selecciona si esta acción debe avisar a otras áreas del ERP</span>
+        </div>
+        <div class="field full">
+          <label>¿A qué departamentos debe notificar? (haz clic para marcar)</label>
+          <div class="notify-chips" id="rfNotifyDeptsWrap"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="rfNotifyTrigger">¿Cuándo y qué mensaje debe disparar la notificación?</label>
+            <input type="text" id="rfNotifyTrigger" class="input" placeholder="Ej. Al marcar entrega parcial, enviar aviso urgente en Centro de Avisos a Compras y Proyectos con folio y faltantes">
+          </div>
+          <div class="field">
+            <label for="rfPermissions">Permisos y roles (quién ve, edita o autoriza)</label>
+            <input type="text" id="rfPermissions" class="input" placeholder="Ej. Operador captura; Supervisor aprueba; Dirección autoriza borrado">
+          </div>
+          <div class="field">
+            <label for="rfAcceptance">Criterios de prueba (cómo validamos que quedó al 100%)</label>
+            <input type="text" id="rfAcceptance" class="input" placeholder="Ej. Probar en 2 PCs en tiempo real, verificar aviso, impresión y sin errores en consola">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 4: CAPTURAS DE PANTALLA / IMÁGENES -->
+      <div class="req-section-box">
+        <div class="req-section-head">
+          <div class="req-section-title">4 · Capturas de Pantalla y Evidencias Visuales</div>
+          <span class="req-section-hint">Puedes subir archivos, arrastrarlos o pegar capturas con Ctrl+V</span>
+        </div>
+        <div class="img-dropzone" id="rfImgDropzone">
+          <div>
+            <div style="font-size:12.5px;font-weight:500;color:var(--text);">Adjuntar capturas de pantalla del ERP, bocetos o fotos de piso</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">PNG, JPG o WebP · Se comprimen automáticamente para carga rápida y exportación completa a Claude</div>
+          </div>
+          <button class="btn btn-sm btn-gold" id="btnPickReqImages" type="button">+ Seleccionar imágenes</button>
+          <input type="file" id="rfImgInput" accept="image/*" multiple style="display:none;">
+        </div>
+        <div class="img-gallery" id="rfImgGallery"></div>
+      </div>
+
+      <!-- SECCIÓN 5: COMENTARIOS POSTERIORES, AJUSTES Y NUEVAS ACTUALIZACIONES (MISMA TARJETA) -->
+      <div class="req-section-box" id="reqUpdatesSection" style="display:none;">
+        <div class="req-section-head">
+          <div class="req-section-title">5 · Comentarios Posteriores, Ajustes y Nuevas Actualizaciones</div>
+          <span class="req-section-hint" id="reqUpdatesCountLabel">0 registros</span>
+        </div>
+        <div class="req-updates-list" id="reqUpdatesList"></div>
+        <div style="border-top:1px solid var(--border-subtle);padding-top:12px;display:grid;gap:10px;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ruType">Tipo de actualización</label>
+              <select id="ruType" class="select">
+                <option value="ajuste">Ajuste / Corrección (incrementa versión y marca Con ajustes)</option>
+                <option value="nueva_actualizacion">Nueva actualización / Mejora adicional en esta tarjeta</option>
+                <option value="prueba_campo">Resultado de prueba en campo</option>
+                <option value="comentario">Comentario de seguimiento</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ruAuthor">Quien registra</label>
+              <input type="text" id="ruAuthor" class="input" placeholder="Tu nombre o ingeniero">
+            </div>
+            <div class="field full">
+              <label for="ruBody">Detalle del comentario, ajuste o actualización posterior</label>
+              <textarea id="ruBody" class="textarea" rows="3" placeholder="Ej. Al probar con Almacén notamos que también requiere mostrar el nombre del cliente y permitir filtrar por fecha..."></textarea>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="btnPickUpdateImages" type="button">+ Adjuntar imagen al ajuste</button>
+              <input type="file" id="ruImgInput" accept="image/*" multiple style="display:none;">
+              <span id="ruImgPendingLabel" style="font-size:11px;color:var(--accent);font-family:var(--mono);"></span>
+            </div>
+            <button class="btn btn-gold btn-sm" id="btnAddReqUpdate" type="button">+ Registrar actualización en esta tarjeta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button class="btn btn-danger btn-sm" id="btnDeleteReq" type="button" style="display:none;">Eliminar</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
+        <button class="btn" id="btnCancelReqDrawer" type="button">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveReq" type="button">Guardar Requerimiento</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ==================== MODAL EXPORTADOR MAESTRO PARA CLAUDE ==================== -->
+<div class="modal-backdrop" id="reqExportBackdrop">
+  <div class="auth-modal req-export-modal" role="dialog" aria-modal="true" aria-labelledby="reqExportTitle">
+    <div class="auth-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="reqExportCode" class="req-code">REQ-01</span>
+        <h3 id="reqExportTitle" style="font-size:14.5px;font-weight:500;">Paquete Listo para Claude · ERP COBALTO</h3>
+      </div>
+      <button class="btn btn-sm" id="btnCloseReqExport" type="button">Cerrar</button>
+    </div>
+    <div class="req-export-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btnCopyClaudePrompt" type="button">Copiar Resumen Completo para Claude</button>
+          <button class="btn btn-gold btn-sm" id="btnDownloadClaudeMd" type="button">Descargar Markdown (.md)</button>
+          <button class="btn btn-sm" id="btnDownloadClaudeHtml" type="button">Exportar Ficha Completa con Imágenes (.html / PDF)</button>
+          <button class="btn btn-sm" id="btnDownloadClaudeImgs" type="button" style="display:none;">Descargar Imágenes</button>
+        </div>
+        <span id="reqExportStats" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);"></span>
+      </div>
+
+      <div class="field">
+        <label>Resumen técnico estructurado para pegar en Claude (incluye requerimiento + archivos ERP + historial de ajustes + índice de imágenes)</label>
+        <textarea id="reqClaudePromptText" class="req-prompt-preview" readonly></textarea>
+      </div>
+
+      <div id="reqExportImagesWrap" style="display:none;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <label style="font-size:10px;font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;">Imágenes integradas en este requerimiento (clic en «Copiar imagen» para pegar directo en Claude con Ctrl+V)</label>
+        </div>
+        <div class="img-gallery" id="reqExportImagesGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VISOR DE IMAGEN PANTALLA COMPLETA ==================== -->
+<div class="req-lightbox" id="reqImgLightbox">
+  <img id="reqLightboxImg" src="" alt="Vista previa">
+  <div class="req-lightbox-bar">
+    <span id="reqLightboxCaption"></span>
+    <button class="btn btn-sm btn-gold" id="btnLightboxCopy" type="button">Copiar imagen</button>
+    <button class="btn btn-sm" id="btnLightboxClose" type="button">Cerrar (Esc)</button>
   </div>
 </div>
 
@@ -2189,6 +2681,7 @@ async function pullFromSupabase(opts = {}) {
     };
 
     syncWorkspaceControlsVisibility();
+    await loadRequirementsFromSupabase({ silent: true });
     lastCloudSyncAt = Date.now();
     cloudSyncStatus = 'live';
     setPendingSync(false);
@@ -2243,6 +2736,8 @@ function subscribeRealtime() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => scheduleRealtimePull(true))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'task_subtasks' }, () => scheduleRealtimePull(true))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'task_logs' }, () => scheduleRealtimePull(true))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'erp_requirements' }, () => scheduleReqRealtimePull())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'erp_requirement_updates' }, () => scheduleReqRealtimePull())
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') {
         realtimeState = 'En vivo';
@@ -2282,7 +2777,8 @@ function handleSignedOutUser() {
   updateOwnerUI();
   unsubscribeRealtime();
   cloudSyncStatus = 'local';
-  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(REQ_STORAGE_KEY); } catch (e) {}
+  reqItems = [];
   state = deepClone(DEFAULT_DATA);
   renderAll();
   updateSyncBadge();
@@ -2307,6 +2803,11 @@ function syncWorkspaceControlsVisibility() {
   if (activeWorkspace !== 'ALL' && !allowed.has(activeWorkspace)) {
     activeWorkspace = allowed.size === 1 ? [...allowed][0] : 'ALL';
   }
+  const canUseNaia = !cloudUser || allowed.has('NAIA');
+  const reqBtn = document.getElementById('btnOpenReqIntake');
+  const reqTab = document.getElementById('navTabRequirements');
+  if (reqBtn) reqBtn.style.display = canUseNaia ? 'inline-flex' : 'none';
+  if (reqTab) reqTab.style.display = canUseNaia ? 'inline-flex' : 'none';
 }
 
 function setTeamMessage(text, kind) {
@@ -2666,6 +3167,7 @@ function renderAll() {
   renderCalendar();
   renderMatrix();
   renderPlan2026();
+  renderRequirementsView();
 }
 
 function updateCounters() {
@@ -3867,16 +4369,1444 @@ document.getElementById('btnGlassMode').addEventListener('click', () => { glassI
 applyGlassMode(false);
 
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && isDrawerOpen()) {
-    e.preventDefault();
-    saveModalTask();
-    return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    if (isReqDrawerOpen()) { e.preventDefault(); saveRequirement(); return; }
+    if (isDrawerOpen()) { e.preventDefault(); saveModalTask(); return; }
   }
-  if (e.key === 'Escape') { closeDrawer(false); closeAuthModal(); closeTeamModal(); dd.classList.remove('open'); }
+  if (e.key === 'Escape') {
+    if (document.getElementById('reqImgLightbox')?.classList.contains('open')) { closeReqLightbox(); return; }
+    if (document.getElementById('reqExportBackdrop')?.classList.contains('open')) { closeReqExportModal(); return; }
+    if (isReqDrawerOpen()) { closeReqDrawer(false); return; }
+    closeDrawer(false); closeAuthModal(); closeTeamModal(); dd.classList.remove('open');
+  }
   const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
   if (e.key === '/' && !typing) { e.preventDefault(); document.getElementById('globalSearch').focus(); }
   if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !typing) { e.preventDefault(); openDrawer(null); }
 });
+
+/* ==================== MÓDULO: LEVANTAMIENTO DE REQUERIMIENTOS ERP (NAIA) ==================== */
+const REQ_STORAGE_KEY = 'centro_erp_requirements_v1';
+const REQ_DRAFT_KEY = 'centro_req_drawer_draft_v1';
+const REQ_EXPANDED_KEY = 'centro_req_drawer_expanded_v1';
+const REQ_BUCKET = 'req-attachments';
+
+const ERP_DEPTS = [
+  'Ventas / CRM',
+  'Proyectos / Ingeniería',
+  'Compras',
+  'Almacén',
+  'Obras',
+  'Producción',
+  'Calidad',
+  'Acristalamiento',
+  'Embarques / Logística',
+  'Instalación',
+  'Administración / RH',
+  'Facturación',
+  'Dirección',
+  'Otro / General'
+];
+
+const ERP_MODULES = [
+  { id: 'Ventas / CRM', files: 'cobalto-ventas.js, PROYECTOS.html' },
+  { id: 'Proyectos (Ingeniería / Prototipos / Presupuesto / MO)', files: 'cobalto-proyectos.js, cobalto-prototipos.js, cobalto-costeo.js, cobalto-manoobra.js, cobalto-winperfil.js, cobalto-materiales-manual.js, cobalto-montaje-manual.js, PROYECTOS.html' },
+  { id: 'Compras (Requisiciones / Cotizaciones / O.C.)', files: 'cobalto-compras-almacen.js, cobalto-compras-control.js, cobalto-compras-cotizaciones.js, cobalto-compras-recepcion.js, cobalto-compras-auditoria.js, PROYECTOS.html' },
+  { id: 'Almacén (Control Físico / Surtido / Aduana / Inventario 360°)', files: 'cobalto-almacen-fisico.js, cobalto-almacen-surtido.js, cobalto-almacen-centros.js, cobalto-almacen-aduana.js, cobalto-almacen-proyectos.js, cobalto-kardex.js, cobalto-retales.js, PROYECTOS.html' },
+  { id: 'Obras (Casas / Sembrado / Órdenes de Obra)', files: 'cobalto-obras.js, cobalto-obras-casas.js, cobalto-sembrado.js, PROYECTOS.html' },
+  { id: 'Producción (Kanban / Lean / Bonos / Reporte Diario)', files: 'cobalto-produccion.js, cobalto-produccion-lean.js, cobalto-produccion-bonos.js, cobalto-produccion-ordenes.js, cobalto-produccion-partidas.js, cobalto-produccion-pagos.js, cobalto-produccion-reporte-diario.js, cobalto-planeacion.js, cobalto-celdas.js, PROYECTOS.html' },
+  { id: 'Calidad (Inspección E5 / Incidencias / Tablero)', files: 'cobalto-calidad.js, cobalto-calidad-ordenes.js, cobalto-calidad-incidencias.js, cobalto-calidad-tablero.js, PROYECTOS.html' },
+  { id: 'Acristalamiento (Vidrio / Medidas / Etiquetas)', files: 'cobalto-acristalamiento.js, cobalto-acristalamiento-ordenes.js, cobalto-vidrio.js, PROYECTOS.html' },
+  { id: 'Embarques (Carta Porte / Logística)', files: 'cobalto-produccion-cartaporte.js, cobalto-cartaporte-excel.js, cobalto-cargas.js, PROYECTOS.html' },
+  { id: 'Instalación', files: 'cobalto-instalacion.js, PROYECTOS.html' },
+  { id: 'Administración (Personal RH / Usuarios / Contratos)', files: 'cobalto-administracion.js, cobalto-personal-rh.js, cobalto-padron.js, cobalto-puestos.js, cobalto-responsables.js, PROYECTOS.html' },
+  { id: 'Facturación', files: 'cobalto-administracion.js, cobalto-cartaporte-excel.js, PROYECTOS.html' },
+  { id: 'Dirección (Centro de Mando / BI / Indicadores / Avisos / Chat)', files: 'cobalto-direccion-operacion.js, cobalto-planning-sync.js, cobalto-bi.js, cobalto-indicadores.js, cobalto-comunicacion.js, cobalto-avisos.js, cobalto-chat.js, cobalto-andon.js, PROYECTOS.html' },
+  { id: 'General / Transversal (Nube / Seguridad / Navegación / Nuevo Módulo)', files: 'cobalto-nube.js, cobalto-firebase.js, cobalto-navegacion.js, cobalto-core.js, firestore.rules, PROYECTOS.html' }
+];
+
+const REQ_TYPES = [
+  { id: 'mejora', label: 'Mejora a módulo existente' },
+  { id: 'integracion', label: 'Nueva integración / sincronización' },
+  { id: 'nueva_accion', label: 'Nueva acción / botón / flujo' },
+  { id: 'nuevo_apartado', label: 'Nuevo apartado / vista' },
+  { id: 'correccion_bug', label: 'Corrección de error / bug' },
+  { id: 'reporte_grafica', label: 'Nuevo reporte / gráfica / PDF' }
+];
+
+const REQ_STATUS_META = {
+  levantado: { label: 'Levantado', rank: 2 },
+  en_analisis: { label: 'En análisis', rank: 2 },
+  listo_claude: { label: 'Listo para Claude', rank: 1 },
+  en_desarrollo: { label: 'En desarrollo', rank: 1 },
+  en_pruebas: { label: 'En pruebas', rank: 2 },
+  con_ajustes: { label: 'Con ajustes', rank: 0 },
+  completado: { label: 'Completado', rank: 9 }
+};
+
+const REQ_UPDATE_TYPES = {
+  ajuste: 'Ajuste / Corrección',
+  nueva_actualizacion: 'Nueva Actualización',
+  prueba_campo: 'Prueba en Campo',
+  comentario: 'Comentario',
+  completado: 'Completado',
+  reabierto: 'Reabierto'
+};
+
+let reqItems = loadReqsLocal();
+let editingReqId = null; // local id / code
+let editingReqDbId = null;
+let reqDraftAttachments = []; // [{ path, name, caption, mime, size, dataUrl?, signedUrl?, uploading? }]
+let reqUpdatePendingImages = [];
+let reqDrawerDirty = false;
+let reqDraftTimer = null;
+let reqRealtimeTimer = null;
+let reqSignedUrlCache = new Map();
+let currentExportReq = null;
+let currentLightboxUrl = '';
+
+function loadReqsLocal() {
+  try {
+    const raw = localStorage.getItem(REQ_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return [];
+}
+
+function saveReqsLocal() {
+  try { localStorage.setItem(REQ_STORAGE_KEY, JSON.stringify(reqItems)); } catch (e) {}
+}
+
+function isReqDrawerOpen() {
+  return !!document.getElementById('reqDrawerBackdrop')?.classList.contains('open');
+}
+
+function populateReqSelectors() {
+  const fillSel = (id, list, firstOpt) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = (firstOpt ? `<option value="${firstOpt[0]}">${esc(firstOpt[1])}</option>` : '') +
+      list.map(x => `<option value="${esc(x.id ?? x)}">${esc(x.label ?? x.id ?? x)}</option>`).join('');
+  };
+  fillSel('rfType', REQ_TYPES);
+  fillSel('rfDept', ERP_DEPTS, ['', 'Selecciona departamento…']);
+  fillSel('rfModule', ERP_MODULES, ['', 'Selecciona módulo del ERP…']);
+  fillSel('reqFilterDept', ERP_DEPTS, ['ALL', 'Departamento: Todos']);
+  fillSel('reqFilterModule', ERP_MODULES, ['ALL', 'Módulo ERP: Todos']);
+  fillSel('reqFilterType', REQ_TYPES, ['ALL', 'Tipo: Todos']);
+
+  const chipsWrap = document.getElementById('rfNotifyDeptsWrap');
+  if (chipsWrap) {
+    chipsWrap.innerHTML = ERP_DEPTS.filter(d => d !== 'Otro / General').map(d =>
+      `<button type="button" class="notify-chip" data-dept="${esc(d)}">${esc(d)}</button>`
+    ).join('');
+  }
+}
+
+function getSelectedNotifyDepts() {
+  return [...document.querySelectorAll('#rfNotifyDeptsWrap .notify-chip.active')].map(el => el.dataset.dept);
+}
+
+function setSelectedNotifyDepts(arr) {
+  const set = new Set(Array.isArray(arr) ? arr : []);
+  document.querySelectorAll('#rfNotifyDeptsWrap .notify-chip').forEach(el => {
+    el.classList.toggle('active', set.has(el.dataset.dept));
+  });
+}
+
+function nextReqCode() {
+  const nums = reqItems
+    .map(r => { const m = String(r.code || '').match(/^REQ-(\d+)$/i); return m ? parseInt(m[1], 10) : 0; })
+    .filter(Boolean);
+  return 'REQ-' + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(2, '0');
+}
+
+function formatDateTimeShort(isoStr) {
+  if (!isoStr) return '—';
+  const d = new Date(isoStr);
+  if (isNaN(d.getTime())) return String(isoStr);
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+async function resolveAttachmentUrl(att) {
+  if (!att) return '';
+  if (att.dataUrl) return att.dataUrl;
+  if (att.signedUrl && att.signedUrlExp && att.signedUrlExp > Date.now() + 60000) return att.signedUrl;
+  if (!att.path || !sb) return '';
+  const cached = reqSignedUrlCache.get(att.path);
+  if (cached && cached.exp > Date.now() + 60000) return cached.url;
+  try {
+    const { data, error } = await sb.storage.from(REQ_BUCKET).createSignedUrl(att.path, 3600);
+    if (error || !data?.signedUrl) return '';
+    const entry = { url: data.signedUrl, exp: Date.now() + 3500 * 1000 };
+    reqSignedUrlCache.set(att.path, entry);
+    att.signedUrl = entry.url;
+    att.signedUrlExp = entry.exp;
+    return entry.url;
+  } catch (e) {
+    return '';
+  }
+}
+
+async function urlToDataUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('data:')) return url;
+  const resp = await fetch(url);
+  const blob = await resp.blob();
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result || ''));
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
+function compressImageFile(file, maxDim = 1600, quality = 0.84) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+          else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        const dataUrl = canvas.toDataURL(outMime, outMime === 'image/jpeg' ? quality : undefined);
+        canvas.toBlob(blob => {
+          resolve({
+            blob: blob || file,
+            dataUrl,
+            mime: outMime,
+            size: blob ? blob.size : file.size,
+            name: (file.name || `captura_${Date.now()}.jpg`).replace(/[^a-zA-Z0-9._-]/g, '_')
+          });
+        }, outMime, outMime === 'image/jpeg' ? quality : undefined);
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadImageToReqStorage(compressed, reqCode) {
+  const wsDbId = workspaceDbIdByCode['NAIA'] || (sb && cloudUser ? await ensureWorkspaceDbId('NAIA') : null);
+  const safeCode = (reqCode || 'BORRADOR').replace(/[^a-zA-Z0-9_-]/g, '');
+  const cleanName = compressed.name || `captura_${Date.now()}.jpg`;
+  const meta = {
+    path: '',
+    name: cleanName,
+    caption: '',
+    mime: compressed.mime || 'image/jpeg',
+    size: compressed.size || 0,
+    uploaded_at: new Date().toISOString(),
+    uploaded_by: (cloudUser?.email || '').toLowerCase()
+  };
+  if (sb && cloudUser && wsDbId && navigator.onLine) {
+    const storagePath = `${wsDbId}/${safeCode}/${Date.now()}_${cleanName}`;
+    const { error } = await sb.storage.from(REQ_BUCKET).upload(storagePath, compressed.blob, {
+      contentType: meta.mime,
+      upsert: false
+    });
+    if (error) throw error;
+    meta.path = storagePath;
+    const signed = await resolveAttachmentUrl(meta);
+    if (signed) meta.signedUrl = signed;
+    else meta.dataUrl = compressed.dataUrl;
+  } else {
+    meta.dataUrl = compressed.dataUrl;
+  }
+  return meta;
+}
+
+async function loadRequirementsFromSupabase(opts = {}) {
+  if (!sb || !cloudUser) return false;
+  try {
+    const [rRes, uRes] = await Promise.all([
+      sb.from('erp_requirements')
+        .select('*')
+        .order('updated_at', { ascending: false })
+        .order('id', { ascending: false }),
+      sb.from('erp_requirement_updates')
+        .select('*')
+        .order('created_at', { ascending: true })
+        .order('id', { ascending: true })
+    ]);
+    if (rRes.error) throw rRes.error;
+    if (uRes.error) throw uRes.error;
+
+    const updatesByReq = new Map();
+    (uRes.data || []).forEach(u => {
+      if (!updatesByReq.has(u.requirement_id)) updatesByReq.set(u.requirement_id, []);
+      updatesByReq.get(u.requirement_id).push({
+        dbId: u.id,
+        requirementId: u.requirement_id,
+        updateType: u.update_type,
+        body: u.body,
+        attachments: Array.isArray(u.attachments) ? u.attachments : [],
+        authorName: u.author_name || '',
+        authorEmail: u.author_email || '',
+        createdAt: u.created_at
+      });
+    });
+
+    reqItems = (rRes.data || []).map(r => ({
+      dbId: r.id,
+      workspaceId: r.workspace_id,
+      code: r.code,
+      title: r.title,
+      reqType: r.req_type,
+      priority: r.priority,
+      status: r.status,
+      requestingDept: r.requesting_dept || '',
+      requestedBy: r.requested_by || '',
+      capturedBy: r.captured_by || '',
+      targetModule: r.target_module || '',
+      targetScreen: r.target_screen || '',
+      currentProblem: r.current_problem || '',
+      requirementDetail: r.requirement_detail || '',
+      expectedBenefit: r.expected_benefit || '',
+      affectedFields: r.affected_fields || '',
+      notifyDepts: Array.isArray(r.notify_depts) ? r.notify_depts : [],
+      notificationTrigger: r.notification_trigger || '',
+      permissionsRoles: r.permissions_roles || '',
+      acceptanceCriteria: r.acceptance_criteria || '',
+      relatedFiles: r.related_files || '',
+      attachments: Array.isArray(r.attachments) ? r.attachments : [],
+      completedAt: r.completed_at || null,
+      completedByEmail: r.completed_by_email || '',
+      revisionCount: r.revision_count || 1,
+      updatedByEmail: r.updated_by_email || '',
+      createdAt: r.created_at,
+      updatedAt: r.updated_at,
+      updates: updatesByReq.get(r.id) || []
+    }));
+
+    saveReqsLocal();
+    renderRequirementsView();
+    if (isReqDrawerOpen() && editingReqDbId) {
+      const current = reqItems.find(x => x.dbId === editingReqDbId);
+      if (current) renderReqUpdates(current);
+    }
+    return true;
+  } catch (err) {
+    console.warn('Error cargando requerimientos ERP:', err);
+    if (!opts.silent) toast('No se pudieron cargar requerimientos desde Supabase; usando copia local.');
+    return false;
+  }
+}
+
+function scheduleReqRealtimePull() {
+  clearTimeout(reqRealtimeTimer);
+  reqRealtimeTimer = setTimeout(() => {
+    loadRequirementsFromSupabase({ silent: true });
+  }, 300);
+}
+
+function renderRequirementsView() {
+  const countBadge = document.getElementById('tabCountReqs');
+  const openCount = reqItems.filter(r => r.status !== 'completado').length;
+  if (countBadge) countBadge.textContent = openCount;
+
+  const kpiEl = document.getElementById('reqKpiGrid');
+  const listEl = document.getElementById('reqCardsList');
+  if (!kpiEl || !listEl) return;
+
+  const readyCount = reqItems.filter(r => r.status === 'listo_claude').length;
+  const adjCount = reqItems.filter(r => r.status === 'con_ajustes').length;
+  const doneCount = reqItems.filter(r => r.status === 'completado').length;
+
+  kpiEl.innerHTML = `
+    <div class="kpi-card" onclick="document.getElementById('reqFilterStatus').value='OPEN';renderRequirementsView();">
+      <div class="kpi-label">Requerimientos Activos</div>
+      <div class="kpi-val" style="color:var(--text)">${openCount}</div>
+      <div class="kpi-sub">de ${reqItems.length} levantados en total</div>
+    </div>
+    <div class="kpi-card" onclick="document.getElementById('reqFilterStatus').value='listo_claude';renderRequirementsView();">
+      <div class="kpi-label">Listos para Claude</div>
+      <div class="kpi-val" style="color:var(--accent)">${readyCount}</div>
+      <div class="kpi-sub">con especificación lista para integrar</div>
+    </div>
+    <div class="kpi-card" onclick="document.getElementById('reqFilterStatus').value='con_ajustes';renderRequirementsView();">
+      <div class="kpi-label">Con Ajustes / Iteración</div>
+      <div class="kpi-val" style="color:var(--p1)">${adjCount}</div>
+      <div class="kpi-sub">comentarios o mejoras posteriores</div>
+    </div>
+    <div class="kpi-card" onclick="document.getElementById('reqFilterStatus').value='completado';renderRequirementsView();">
+      <div class="kpi-label">Completados en ERP</div>
+      <div class="kpi-val" style="color:#ffffff">${doneCount}</div>
+      <div class="kpi-sub">implementados y cerrados (reabribles)</div>
+    </div>
+  `;
+
+  const fDept = document.getElementById('reqFilterDept')?.value || 'ALL';
+  const fMod = document.getElementById('reqFilterModule')?.value || 'ALL';
+  const fType = document.getElementById('reqFilterType')?.value || 'ALL';
+  const fSt = document.getElementById('reqFilterStatus')?.value || 'OPEN';
+  const fPr = document.getElementById('reqFilterPriority')?.value || 'ALL';
+  const q = (document.getElementById('reqSearchInput')?.value || '').trim().toLowerCase();
+
+  const hasFilters = fDept !== 'ALL' || fMod !== 'ALL' || fType !== 'ALL' || fSt !== 'OPEN' || fPr !== 'ALL' || q !== '';
+  const clearBtn = document.getElementById('btnClearReqFilters');
+  if (clearBtn) clearBtn.style.display = hasFilters ? 'inline-flex' : 'none';
+
+  const filtered = reqItems.filter(r => {
+    if (fDept !== 'ALL' && r.requestingDept !== fDept) return false;
+    if (fMod !== 'ALL' && r.targetModule !== fMod) return false;
+    if (fType !== 'ALL' && r.reqType !== fType) return false;
+    if (fPr !== 'ALL' && r.priority !== fPr) return false;
+    if (fSt === 'OPEN' && r.status === 'completado') return false;
+    if (fSt !== 'ALL' && fSt !== 'OPEN' && r.status !== fSt) return false;
+    if (q) {
+      const hay = [r.code, r.title, r.requestingDept, r.targetModule, r.targetScreen, r.requirementDetail, r.requestedBy, r.capturedBy, ...(r.updates || []).map(u => u.body)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    const ra = (REQ_STATUS_META[a.status]?.rank ?? 5) - (REQ_STATUS_META[b.status]?.rank ?? 5);
+    if (ra !== 0) return ra;
+    const pa = (PRIORITY_META[a.priority]?.rank ?? 5) - (PRIORITY_META[b.priority]?.rank ?? 5);
+    if (pa !== 0) return pa;
+    return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `
+      <div class="panel" style="text-align:center;padding:34px 20px;">
+        <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px;">${reqItems.length ? 'Sin requerimientos con estos filtros' : 'Aún no hay levantamientos registrados'}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Usa el botón <strong>Levantamiento de Requerimiento</strong> cada vez que tu ingeniero pruebe el ERP con un departamento y detecte una mejora, integración o nuevo apartado.</div>
+        <button class="btn btn-gold" type="button" onclick="openReqDrawer(null)">+ Nuevo Levantamiento de Requerimiento</button>
+      </div>
+    `;
+    return;
+  }
+
+  const typeLabel = id => (REQ_TYPES.find(t => t.id === id)?.label || id || 'Mejora');
+  listEl.innerHTML = filtered.map(r => {
+    const stMeta = REQ_STATUS_META[r.status] || { label: r.status };
+    const totalImgs = (r.attachments || []).length + (r.updates || []).reduce((acc, u) => acc + (u.attachments || []).length, 0);
+    const updatesCount = (r.updates || []).length;
+    const notifyTxt = (r.notifyDepts || []).length ? `Notifica a: ${(r.notifyDepts || []).join(', ')}` : 'Sin notificación a otros deptos';
+    const doneBtnLabel = r.status === 'completado' ? '↻ Agregar ajuste / v' + ((r.revisionCount || 1) + 1) : '✓ Marcar completado';
+    const doneBtnAct = r.status === 'completado'
+      ? `openReqDrawer('${esc(r.code)}', true)`
+      : `quickCompleteRequirement('${esc(r.code)}')`;
+    return `
+      <article class="req-card st-${esc(r.status)}">
+        <div class="req-card-top">
+          <div class="req-card-badges">
+            <span class="req-code">${esc(r.code)}</span>
+            <span class="req-rev">v${r.revisionCount || 1}</span>
+            <span class="badge b-${esc(r.priority)}">${esc(r.priority)}</span>
+            <span class="req-pill st-${esc(r.status)}">${esc(stMeta.label)}</span>
+            <span class="req-pill">${esc(typeLabel(r.reqType))}</span>
+          </div>
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);">${esc(formatDateTimeShort(r.updatedAt || r.createdAt))}</span>
+        </div>
+
+        <div class="req-card-title" onclick="openReqDrawer('${esc(r.code)}')">${esc(r.title)}</div>
+
+        <div class="req-card-route">
+          <span>Depto: <strong>${esc(r.requestingDept || 'Sin especificar')}</strong></span>
+          <span>→</span>
+          <span>Módulo: <strong style="color:var(--accent)">${esc(r.targetModule || 'Sin especificar')}</strong></span>
+          ${r.targetScreen ? `<span>· Ventana: <span style="color:#ffffff">${esc(r.targetScreen)}</span></span>` : ''}
+        </div>
+
+        ${r.requirementDetail ? `<div class="req-card-excerpt">${esc(r.requirementDetail)}</div>` : ''}
+
+        <div class="req-card-foot">
+          <div class="req-card-stats">
+            ${r.capturedBy ? `<span>Ing: ${esc(r.capturedBy)}</span>` : ''}
+            ${r.requestedBy ? `<span>Pidió: ${esc(r.requestedBy)}</span>` : ''}
+            <span>${totalImgs} img</span>
+            <span>${updatesCount} act/com</span>
+            <span style="color:var(--text-soft)">${esc(notifyTxt)}</span>
+          </div>
+          <div class="req-card-actions">
+            <button class="btn btn-sm" type="button" onclick="openReqDrawer('${esc(r.code)}')">Abrir / Editar</button>
+            <button class="btn btn-sm btn-gold" type="button" onclick="openReqExportModal('${esc(r.code)}')">Resumen Claude</button>
+            <button class="btn btn-sm ${r.status === 'completado' ? '' : 'btn-primary'}" type="button" onclick="${doneBtnAct}">${doneBtnLabel}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ==================== REQUIREMENT DRAWER LOGIC ==================== */
+function updateReqDetailStats() {
+  const txt = document.getElementById('rfDetail')?.value || '';
+  const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+  const el = document.getElementById('rfDetailStats');
+  if (el) el.textContent = `${words.toLocaleString('es-MX')} palabras · ${txt.length.toLocaleString('es-MX')} caracteres · Ctrl+S para guardar`;
+}
+
+function setReqDraftPill(text, show) {
+  const pill = document.getElementById('reqDraftPill');
+  if (!pill) return;
+  if (text) pill.textContent = text;
+  pill.classList.toggle('show', !!show);
+}
+
+function clearReqDraft() {
+  clearTimeout(reqDraftTimer);
+  try { localStorage.removeItem(REQ_DRAFT_KEY); } catch (e) {}
+  reqDrawerDirty = false;
+  setReqDraftPill('', false);
+}
+
+function persistReqDraftNow() {
+  if (!isReqDrawerOpen()) return;
+  const draft = {
+    code: editingReqId || '__NEW__',
+    title: document.getElementById('rfTitle').value,
+    reqType: document.getElementById('rfType').value,
+    priority: document.getElementById('rfPriority').value,
+    status: document.getElementById('rfStatus').value,
+    requestingDept: document.getElementById('rfDept').value,
+    requestedBy: document.getElementById('rfRequestedBy').value,
+    capturedBy: document.getElementById('rfCapturedBy').value,
+    targetModule: document.getElementById('rfModule').value,
+    targetScreen: document.getElementById('rfScreen').value,
+    currentProblem: document.getElementById('rfCurrentProblem').value,
+    requirementDetail: document.getElementById('rfDetail').value,
+    expectedBenefit: document.getElementById('rfBenefit').value,
+    affectedFields: document.getElementById('rfAffectedFields').value,
+    notifyDepts: getSelectedNotifyDepts(),
+    notificationTrigger: document.getElementById('rfNotifyTrigger').value,
+    permissionsRoles: document.getElementById('rfPermissions').value,
+    acceptanceCriteria: document.getElementById('rfAcceptance').value,
+    relatedFiles: document.getElementById('rfRelatedFiles').value,
+    savedAt: Date.now()
+  };
+  try { localStorage.setItem(REQ_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+  const hhmm = new Date().toTimeString().slice(0, 5);
+  setReqDraftPill(`Borrador local · ${hhmm}`, true);
+}
+
+function markReqDirty() {
+  if (!isReqDrawerOpen()) return;
+  reqDrawerDirty = true;
+  updateReqDetailStats();
+  clearTimeout(reqDraftTimer);
+  reqDraftTimer = setTimeout(persistReqDraftNow, 250);
+}
+
+function applyReqDrawerExpanded(expanded) {
+  const panel = document.getElementById('reqDrawerPanel');
+  const btn = document.getElementById('btnExpandReqDrawer');
+  if (panel) panel.classList.toggle('expanded', !!expanded);
+  if (btn) btn.textContent = expanded ? '⤡ Vista normal' : '⤢ Ampliar';
+  try { localStorage.setItem(REQ_EXPANDED_KEY, expanded ? '1' : '0'); } catch (e) {}
+}
+
+function updateReqCompleteBar(req) {
+  const bar = document.getElementById('reqCompleteBar');
+  const titleEl = document.getElementById('reqCompleteTitle');
+  const subEl = document.getElementById('reqCompleteSub');
+  const btn = document.getElementById('btnToggleReqComplete');
+  if (!bar) return;
+  if (!req) { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  const done = req.status === 'completado';
+  bar.classList.toggle('is-done', done);
+  if (done) {
+    titleEl.textContent = `✓ Requerimiento Completado (v${req.revisionCount || 1})`;
+    subEl.textContent = `Marcado completado${req.completedAt ? ' el ' + formatDateTimeShort(req.completedAt) : ''}. Puedes seguir agregando comentarios, ajustes o nuevas actualizaciones debajo en esta misma tarjeta.`;
+    btn.textContent = '↻ Reabrir con Ajustes';
+    btn.className = 'btn btn-gold btn-sm';
+  } else {
+    titleEl.textContent = `Requerimiento activo · ${REQ_STATUS_META[req.status]?.label || req.status} (v${req.revisionCount || 1})`;
+    subEl.textContent = 'Exporta el paquete a Claude para implementarlo en el ERP y al terminar haz clic en «Marcar como Completado».';
+    btn.textContent = '✓ Marcar como Completado';
+    btn.className = 'btn btn-primary btn-sm';
+  }
+}
+
+async function renderReqAttachments() {
+  const gal = document.getElementById('rfImgGallery');
+  if (!gal) return;
+  if (!reqDraftAttachments.length) {
+    gal.innerHTML = '<div style="font-size:11.5px;color:var(--text-muted);">Sin capturas adjuntas todavía. Puedes pegar una captura con Ctrl+V o seleccionar archivos arriba.</div>';
+    return;
+  }
+  const urls = await Promise.all(reqDraftAttachments.map(a => resolveAttachmentUrl(a)));
+  gal.innerHTML = reqDraftAttachments.map((a, idx) => {
+    const src = urls[idx] || a.dataUrl || '';
+    return `
+      <div class="img-card">
+        <div class="img-thumb-wrap" onclick="openReqLightbox(${idx})">
+          ${src ? `<img src="${esc(src)}" alt="${esc(a.name || 'Captura')}">` : '<div style="padding:20px;font-size:11px;color:var(--text-muted);text-align:center;">Cargando…</div>'}
+        </div>
+        <div class="img-card-body">
+          <input type="text" class="img-caption-in" value="${esc(a.caption || '')}" placeholder="Nota / pie de foto para Claude…" oninput="reqDraftAttachments[${idx}].caption=this.value;markReqDirty();">
+          <div class="img-card-btns">
+            <button type="button" class="btn btn-sm" style="padding:3px 7px;font-size:10.5px;" onclick="copyImageFromUrl('${esc(src).replace(/'/g,"\\'")}')">Copiar img</button>
+            <button type="button" class="btn btn-sm btn-danger" style="padding:3px 7px;font-size:10.5px;" onclick="removeReqAttachment(${idx})">Quitar</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function removeReqAttachment(idx) {
+  reqDraftAttachments.splice(idx, 1);
+  markReqDirty();
+  renderReqAttachments();
+}
+
+async function renderReqUpdates(req) {
+  const sec = document.getElementById('reqUpdatesSection');
+  const list = document.getElementById('reqUpdatesList');
+  const cnt = document.getElementById('reqUpdatesCountLabel');
+  if (!sec || !list) return;
+  if (!req) { sec.style.display = 'none'; return; }
+  sec.style.display = 'grid';
+  const updates = req.updates || [];
+  if (cnt) cnt.textContent = `${updates.length} registro(s) · v${req.revisionCount || 1}`;
+  if (!updates.length) {
+    list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">Aún no hay comentarios ni ajustes posteriores. Registra aquí pruebas en campo, correcciones o nuevas mejoras sobre esta misma tarjeta.</div>';
+    return;
+  }
+  const rendered = await Promise.all(updates.map(async u => {
+    const imgs = u.attachments || [];
+    const urls = await Promise.all(imgs.map(a => resolveAttachmentUrl(a)));
+    const imgsHtml = imgs.length ? `<div class="req-update-imgs">${imgs.map((a, i) => urls[i] ? `<img src="${esc(urls[i])}" alt="${esc(a.name || 'Captura')}" onclick="openReqLightboxUrl('${esc(urls[i]).replace(/'/g,"\\'")}','${esc(a.caption || a.name || '').replace(/'/g,"\\'")}')">` : '').join('')}</div>` : '';
+    return `
+      <div class="req-update-item ut-${esc(u.updateType)}">
+        <div class="req-update-head">
+          <span style="display:flex;align-items:center;gap:6px;">
+            <span class="req-pill">${esc(REQ_UPDATE_TYPES[u.updateType] || u.updateType)}</span>
+            <strong style="color:var(--text)">${esc(u.authorName || u.authorEmail || 'Equipo NAIA')}</strong>
+          </span>
+          <span style="font-family:var(--mono);font-size:10.5px;">${esc(formatDateTimeShort(u.createdAt))}</span>
+        </div>
+        <div class="req-update-body">${esc(u.body)}</div>
+        ${imgsHtml}
+      </div>
+    `;
+  }));
+  list.innerHTML = rendered.join('');
+}
+
+async function openReqDrawer(reqCode = null, focusUpdates = false) {
+  const existing = reqCode ? reqItems.find(r => r.code === reqCode) : null;
+  const isNew = !existing;
+  editingReqId = existing ? existing.code : null;
+  editingReqDbId = existing ? existing.dbId : null;
+  reqUpdatePendingImages = [];
+  const pendLbl = document.getElementById('ruImgPendingLabel');
+  if (pendLbl) pendLbl.textContent = '';
+
+  let draft = null;
+  try {
+    const raw = localStorage.getItem(REQ_DRAFT_KEY);
+    if (raw) draft = JSON.parse(raw);
+  } catch (e) {}
+  const targetKey = isNew ? '__NEW__' : existing.code;
+  let useDraft = false;
+  if (draft && draft.code === targetKey && (draft.title || draft.requirementDetail)) {
+    const diff = !existing || (draft.title || '') !== (existing.title || '') || (draft.requirementDetail || '') !== (existing.requirementDetail || '');
+    if (diff) {
+      useDraft = confirm('Se encontró un borrador local sin guardar para este levantamiento. ¿Deseas recuperarlo?');
+      if (!useDraft) clearReqDraft();
+    }
+  }
+
+  const src = useDraft ? draft : (existing || {
+    title: '', reqType: 'mejora', priority: 'P2', status: 'levantado',
+    requestingDept: '', requestedBy: '', capturedBy: cloudUser?.email ? cloudUser.email.split('@')[0] : '',
+    targetModule: '', targetScreen: '', currentProblem: '', requirementDetail: '',
+    expectedBenefit: '', affectedFields: '', notifyDepts: [], notificationTrigger: '',
+    permissionsRoles: '', acceptanceCriteria: '', relatedFiles: ''
+  });
+
+  document.getElementById('reqDrawerTitle').textContent = isNew ? 'Nuevo Levantamiento de Requerimiento' : 'Ficha de Requerimiento · ERP COBALTO';
+  document.getElementById('reqDrawerCodeBadge').textContent = isNew ? nextReqCode() : existing.code;
+  const revBadge = document.getElementById('reqDrawerRevBadge');
+  if (revBadge) {
+    revBadge.textContent = 'v' + (existing?.revisionCount || 1);
+    revBadge.style.display = isNew ? 'none' : 'inline-flex';
+  }
+  document.getElementById('btnReqExportFromDrawer').style.display = isNew ? 'none' : 'inline-flex';
+  document.getElementById('btnDeleteReq').style.display = (!isNew && (!cloudUser || isBoardOwner)) ? 'inline-flex' : 'none';
+
+  document.getElementById('rfTitle').value = src.title || '';
+  document.getElementById('rfType').value = src.reqType || 'mejora';
+  document.getElementById('rfPriority').value = src.priority || 'P2';
+  document.getElementById('rfStatus').value = src.status || 'levantado';
+  document.getElementById('rfDept').value = src.requestingDept || '';
+  document.getElementById('rfModule').value = src.targetModule || '';
+  document.getElementById('rfScreen').value = src.targetScreen || '';
+  document.getElementById('rfRequestedBy').value = src.requestedBy || '';
+  document.getElementById('rfCapturedBy').value = src.capturedBy || '';
+  document.getElementById('rfCurrentProblem').value = src.currentProblem || '';
+  document.getElementById('rfDetail').value = src.requirementDetail || '';
+  document.getElementById('rfBenefit').value = src.expectedBenefit || '';
+  document.getElementById('rfAffectedFields').value = src.affectedFields || '';
+  setSelectedNotifyDepts(src.notifyDepts || []);
+  document.getElementById('rfNotifyTrigger').value = src.notificationTrigger || '';
+  document.getElementById('rfPermissions').value = src.permissionsRoles || '';
+  document.getElementById('rfAcceptance').value = src.acceptanceCriteria || '';
+  document.getElementById('rfRelatedFiles').value = src.relatedFiles || '';
+  document.getElementById('ruAuthor').value = cloudUser?.email ? cloudUser.email.split('@')[0] : '';
+  document.getElementById('ruBody').value = '';
+
+  reqDraftAttachments = deepClone(existing?.attachments || []);
+  await renderReqAttachments();
+  updateReqCompleteBar(existing);
+  await renderReqUpdates(existing);
+
+  reqDrawerDirty = useDraft;
+  setReqDraftPill(useDraft ? 'Borrador recuperado · sin guardar' : '', useDraft);
+  applyReqDrawerExpanded(localStorage.getItem(REQ_EXPANDED_KEY) === '1');
+  updateReqDetailStats();
+
+  document.getElementById('reqDrawerBackdrop').classList.add('open');
+  setTimeout(() => {
+    if (focusUpdates && existing) {
+      const target = document.getElementById('ruBody');
+      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.focus(); }
+    } else {
+      document.getElementById(isNew ? 'rfTitle' : 'rfDetail').focus();
+    }
+  }, 50);
+}
+
+function closeReqDrawer(force = false) {
+  if (!isReqDrawerOpen()) return;
+  if (!force && reqDrawerDirty) {
+    const ok = confirm('Tienes cambios sin guardar en este levantamiento (tu borrador quedó respaldado localmente). ¿Cerrar sin guardar?');
+    if (!ok) return;
+  }
+  document.getElementById('reqDrawerBackdrop').classList.remove('open');
+  editingReqId = null;
+  editingReqDbId = null;
+  reqUpdatePendingImages = [];
+  if (force) clearReqDraft();
+}
+
+async function handleReqImageFiles(fileList) {
+  const files = [...(fileList || [])].filter(f => f && f.type.startsWith('image/'));
+  if (!files.length) return;
+  const code = editingReqId || document.getElementById('reqDrawerCodeBadge')?.textContent || 'REQ';
+  toast(`Procesando ${files.length} imagen(es)…`);
+  for (const f of files) {
+    try {
+      const comp = await compressImageFile(f);
+      const saved = await uploadImageToReqStorage(comp, code);
+      reqDraftAttachments.push(saved);
+    } catch (er) {
+      console.error('Error subiendo captura:', er);
+      toast('No se pudo subir ' + f.name + ': ' + (er?.message || 'error'));
+    }
+  }
+  markReqDirty();
+  await renderReqAttachments();
+  toast(`${files.length} captura(s) adjuntada(s)`);
+}
+
+async function saveRequirement() {
+  const title = document.getElementById('rfTitle').value.trim();
+  const requestingDept = document.getElementById('rfDept').value.trim();
+  const targetModule = document.getElementById('rfModule').value.trim();
+  const requirementDetail = document.getElementById('rfDetail').value.trim();
+
+  if (!title) { toast('Escribe un título para el requerimiento.'); document.getElementById('rfTitle').focus(); return; }
+  if (!requestingDept) { toast('Selecciona el departamento que lo solicita.'); document.getElementById('rfDept').focus(); return; }
+  if (!targetModule) { toast('Selecciona el módulo destino del ERP.'); document.getElementById('rfModule').focus(); return; }
+  if (!requirementDetail) { toast('Explica el detalle del requerimiento.'); document.getElementById('rfDetail').focus(); return; }
+
+  const btn = document.getElementById('btnSaveReq');
+  if (btn) { btn.disabled = true; btn.textContent = 'Guardando…'; }
+
+  try {
+    const existing = editingReqId ? reqItems.find(r => r.code === editingReqId) : null;
+    const code = existing ? existing.code : nextReqCode();
+    const cleanAttachments = reqDraftAttachments.map(a => ({
+      path: a.path || '',
+      name: a.name || 'captura.jpg',
+      caption: a.caption || '',
+      mime: a.mime || 'image/jpeg',
+      size: a.size || 0,
+      uploaded_at: a.uploaded_at || new Date().toISOString(),
+      uploaded_by: a.uploaded_by || '',
+      ...(a.path ? {} : (a.dataUrl ? { dataUrl: a.dataUrl } : {}))
+    }));
+    const statusVal = document.getElementById('rfStatus').value;
+    const nowIso = new Date().toISOString();
+    const actorEmail = (cloudUser?.email || '').toLowerCase();
+
+    const rowPayload = {
+      code,
+      title,
+      req_type: document.getElementById('rfType').value || 'mejora',
+      priority: document.getElementById('rfPriority').value || 'P2',
+      status: statusVal,
+      requesting_dept: requestingDept,
+      requested_by: document.getElementById('rfRequestedBy').value.trim(),
+      captured_by: document.getElementById('rfCapturedBy').value.trim(),
+      target_module: targetModule,
+      target_screen: document.getElementById('rfScreen').value.trim(),
+      current_problem: document.getElementById('rfCurrentProblem').value.trim(),
+      requirement_detail: requirementDetail,
+      expected_benefit: document.getElementById('rfBenefit').value.trim(),
+      affected_fields: document.getElementById('rfAffectedFields').value.trim(),
+      notify_depts: getSelectedNotifyDepts(),
+      notification_trigger: document.getElementById('rfNotifyTrigger').value.trim(),
+      permissions_roles: document.getElementById('rfPermissions').value.trim(),
+      acceptance_criteria: document.getElementById('rfAcceptance').value.trim(),
+      related_files: document.getElementById('rfRelatedFiles').value.trim(),
+      attachments: cleanAttachments,
+      completed_at: statusVal === 'completado' ? (existing?.completedAt || nowIso) : null,
+      completed_by_email: statusVal === 'completado' ? (existing?.completedByEmail || actorEmail) : '',
+      updated_by_email: actorEmail
+    };
+
+    if (sb && cloudUser && navigator.onLine) {
+      const wsDbId = await ensureWorkspaceDbId('NAIA');
+      const wsOwnerId = workspaceOwnerByCode['NAIA'] || cloudUser.id;
+      if (existing && existing.dbId) {
+        const { error } = await sb.from('erp_requirements').update(rowPayload).eq('id', existing.dbId);
+        if (error) throw error;
+      } else {
+        const insertRow = Object.assign({ owner_id: wsOwnerId, workspace_id: wsDbId, revision_count: 1 }, rowPayload);
+        const { data, error } = await sb.from('erp_requirements').insert(insertRow).select('id').single();
+        if (error) throw error;
+        editingReqDbId = data.id;
+      }
+      await loadRequirementsFromSupabase({ silent: true });
+    } else {
+      const localObj = {
+        dbId: existing?.dbId || null,
+        code,
+        title: rowPayload.title,
+        reqType: rowPayload.req_type,
+        priority: rowPayload.priority,
+        status: rowPayload.status,
+        requestingDept: rowPayload.requesting_dept,
+        requestedBy: rowPayload.requested_by,
+        capturedBy: rowPayload.captured_by,
+        targetModule: rowPayload.target_module,
+        targetScreen: rowPayload.target_screen,
+        currentProblem: rowPayload.current_problem,
+        requirementDetail: rowPayload.requirement_detail,
+        expectedBenefit: rowPayload.expected_benefit,
+        affectedFields: rowPayload.affected_fields,
+        notifyDepts: rowPayload.notify_depts,
+        notificationTrigger: rowPayload.notification_trigger,
+        permissionsRoles: rowPayload.permissions_roles,
+        acceptanceCriteria: rowPayload.acceptance_criteria,
+        relatedFiles: rowPayload.related_files,
+        attachments: cleanAttachments,
+        completedAt: rowPayload.completed_at,
+        completedByEmail: rowPayload.completed_by_email,
+        revisionCount: existing?.revisionCount || 1,
+        createdAt: existing?.createdAt || nowIso,
+        updatedAt: nowIso,
+        updates: existing?.updates || []
+      };
+      if (existing) {
+        const idx = reqItems.findIndex(r => r.code === existing.code);
+        if (idx >= 0) reqItems[idx] = localObj;
+      } else {
+        reqItems.unshift(localObj);
+      }
+      saveReqsLocal();
+      renderRequirementsView();
+    }
+
+    clearReqDraft();
+    editingReqId = code;
+    const saved = reqItems.find(r => r.code === code);
+    toast(existing ? `Actualizado: ${code}` : `Requerimiento creado: ${code} — ya puedes exportarlo a Claude`);
+    if (saved) {
+      await openReqDrawer(saved.code);
+    } else {
+      closeReqDrawer(true);
+    }
+  } catch (err) {
+    console.error('Error guardando requerimiento:', err);
+    toast('Error al guardar requerimiento: ' + (err?.message || 'revisa tu conexión'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Guardar Requerimiento'; }
+  }
+}
+
+async function quickCompleteRequirement(code) {
+  const req = reqItems.find(r => r.code === code);
+  if (!req) return;
+  const isDone = req.status === 'completado';
+  const newStatus = isDone ? 'con_ajustes' : 'completado';
+  const newRev = isDone ? (req.revisionCount || 1) + 1 : (req.revisionCount || 1);
+  const nowIso = new Date().toISOString();
+  const actorEmail = (cloudUser?.email || '').toLowerCase();
+  const actorName = actorEmail ? actorEmail.split('@')[0] : 'Dirección';
+
+  try {
+    if (sb && cloudUser && req.dbId && navigator.onLine) {
+      const { error } = await sb.from('erp_requirements').update({
+        status: newStatus,
+        revision_count: newRev,
+        completed_at: newStatus === 'completado' ? nowIso : req.completedAt,
+        completed_by_email: newStatus === 'completado' ? actorEmail : req.completedByEmail,
+        updated_by_email: actorEmail
+      }).eq('id', req.dbId);
+      if (error) throw error;
+
+      await sb.from('erp_requirement_updates').insert({
+        owner_id: workspaceOwnerByCode['NAIA'] || cloudUser.id,
+        workspace_id: req.workspaceId || workspaceDbIdByCode['NAIA'],
+        requirement_id: req.dbId,
+        update_type: newStatus === 'completado' ? 'completado' : 'reabierto',
+        body: newStatus === 'completado'
+          ? `Requerimiento marcado como COMPLETADO (v${newRev}). Queda abierto para comentarios posteriores, ajustes o nuevas actualizaciones.`
+          : `Requerimiento reabierto para nueva ronda de ajustes (v${newRev}).`,
+        attachments: [],
+        author_name: actorName,
+        author_email: actorEmail
+      });
+      await loadRequirementsFromSupabase({ silent: true });
+    } else {
+      req.status = newStatus;
+      req.revisionCount = newRev;
+      if (newStatus === 'completado') req.completedAt = nowIso;
+      req.updatedAt = nowIso;
+      req.updates = req.updates || [];
+      req.updates.push({
+        updateType: newStatus === 'completado' ? 'completado' : 'reabierto',
+        body: newStatus === 'completado' ? `Marcado como COMPLETADO (v${newRev}).` : `Reabierto con ajustes (v${newRev}).`,
+        attachments: [], authorName: actorName, authorEmail: actorEmail, createdAt: nowIso
+      });
+      saveReqsLocal();
+      renderRequirementsView();
+    }
+
+    const refreshed = reqItems.find(r => r.code === code);
+    if (isReqDrawerOpen() && editingReqId === code && refreshed) {
+      document.getElementById('rfStatus').value = refreshed.status;
+      const revBadge = document.getElementById('reqDrawerRevBadge');
+      if (revBadge) revBadge.textContent = 'v' + (refreshed.revisionCount || 1);
+      updateReqCompleteBar(refreshed);
+      await renderReqUpdates(refreshed);
+    }
+    toast(newStatus === 'completado' ? `✓ ${code} marcado como Completado` : `↻ ${code} reabierto (v${newRev}) para ajustes`);
+  } catch (err) {
+    console.error('Error cambiando estatus:', err);
+    toast('Error actualizando estatus: ' + (err?.message || 'revisa tu conexión'));
+  }
+}
+
+async function addReqUpdate() {
+  const req = editingReqId ? reqItems.find(r => r.code === editingReqId) : null;
+  if (!req) { toast('Guarda primero el requerimiento antes de agregar actualizaciones.'); return; }
+  const body = document.getElementById('ruBody').value.trim();
+  if (!body && !reqUpdatePendingImages.length) { toast('Escribe el comentario, ajuste o adjunta una captura.'); return; }
+
+  const updateType = document.getElementById('ruType').value || 'comentario';
+  const authorName = document.getElementById('ruAuthor').value.trim() || (cloudUser?.email ? cloudUser.email.split('@')[0] : 'Equipo');
+  const actorEmail = (cloudUser?.email || '').toLowerCase();
+  const btn = document.getElementById('btnAddReqUpdate');
+  if (btn) { btn.disabled = true; btn.textContent = 'Registrando…'; }
+
+  try {
+    const uploadedImgs = [];
+    for (const f of reqUpdatePendingImages) {
+      const comp = await compressImageFile(f);
+      const meta = await uploadImageToReqStorage(comp, req.code);
+      uploadedImgs.push({
+        path: meta.path || '', name: meta.name, caption: '', mime: meta.mime, size: meta.size,
+        uploaded_at: meta.uploaded_at, uploaded_by: meta.uploaded_by,
+        ...(meta.path ? {} : (meta.dataUrl ? { dataUrl: meta.dataUrl } : {}))
+      });
+    }
+
+    const bumpsVersion = updateType === 'ajuste' || updateType === 'nueva_actualizacion';
+    const nextRev = bumpsVersion ? (req.revisionCount || 1) + 1 : (req.revisionCount || 1);
+    const nextStatus = bumpsVersion ? 'con_ajustes' : req.status;
+
+    if (sb && cloudUser && req.dbId && navigator.onLine) {
+      const { error: uErr } = await sb.from('erp_requirement_updates').insert({
+        owner_id: workspaceOwnerByCode['NAIA'] || cloudUser.id,
+        workspace_id: req.workspaceId || workspaceDbIdByCode['NAIA'],
+        requirement_id: req.dbId,
+        update_type: updateType,
+        body: body || 'Adjunto visual registrado.',
+        attachments: uploadedImgs,
+        author_name: authorName,
+        author_email: actorEmail
+      });
+      if (uErr) throw uErr;
+
+      if (bumpsVersion) {
+        await sb.from('erp_requirements').update({
+          revision_count: nextRev,
+          status: nextStatus,
+          updated_by_email: actorEmail
+        }).eq('id', req.dbId);
+      }
+      await loadRequirementsFromSupabase({ silent: true });
+    } else {
+      req.updates = req.updates || [];
+      req.updates.push({
+        updateType, body: body || 'Adjunto visual registrado.', attachments: uploadedImgs,
+        authorName, authorEmail: actorEmail, createdAt: new Date().toISOString()
+      });
+      if (bumpsVersion) { req.revisionCount = nextRev; req.status = nextStatus; }
+      req.updatedAt = new Date().toISOString();
+      saveReqsLocal();
+      renderRequirementsView();
+    }
+
+    document.getElementById('ruBody').value = '';
+    reqUpdatePendingImages = [];
+    document.getElementById('ruImgPendingLabel').textContent = '';
+    const refreshed = reqItems.find(r => r.code === req.code);
+    if (refreshed) {
+      document.getElementById('rfStatus').value = refreshed.status;
+      const revBadge = document.getElementById('reqDrawerRevBadge');
+      if (revBadge) revBadge.textContent = 'v' + (refreshed.revisionCount || 1);
+      updateReqCompleteBar(refreshed);
+      await renderReqUpdates(refreshed);
+    }
+    toast(bumpsVersion ? `Registrado (${REQ_UPDATE_TYPES[updateType]} · v${nextRev})` : 'Comentario registrado en la tarjeta');
+  } catch (err) {
+    console.error('Error registrando actualización:', err);
+    toast('Error al registrar actualización: ' + (err?.message || 'revisa tu conexión'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '+ Registrar actualización en esta tarjeta'; }
+  }
+}
+
+async function deleteCurrentRequirement() {
+  const req = editingReqId ? reqItems.find(r => r.code === editingReqId) : null;
+  if (!req || !confirm(`¿Eliminar definitivamente el requerimiento ${req.code} y todo su historial?`)) return;
+  try {
+    if (sb && cloudUser && req.dbId && navigator.onLine) {
+      const { error } = await sb.from('erp_requirements').delete().eq('id', req.dbId);
+      if (error) throw error;
+      await loadRequirementsFromSupabase({ silent: true });
+    } else {
+      reqItems = reqItems.filter(r => r.code !== req.code);
+      saveReqsLocal();
+      renderRequirementsView();
+    }
+    closeReqDrawer(true);
+    toast(`Eliminado: ${req.code}`);
+  } catch (err) {
+    toast('No se pudo eliminar: ' + (err?.message || 'solo el propietario puede eliminar'));
+  }
+}
+
+/* ==================== EXPORTADOR MAESTRO PARA CLAUDE ==================== */
+function collectAllReqImages(req) {
+  const all = [];
+  (req.attachments || []).forEach((a, i) => {
+    all.push(Object.assign({}, a, {
+      sourceLabel: 'Levantamiento inicial',
+      exportName: `${req.code}_img${String(i + 1).padStart(2, '0')}_${(a.name || 'captura.jpg').replace(/[^a-zA-Z0-9._-]/g, '_')}`
+    }));
+  });
+  (req.updates || []).forEach((u, ui) => {
+    (u.attachments || []).forEach((a, ai) => {
+      all.push(Object.assign({}, a, {
+        sourceLabel: `${REQ_UPDATE_TYPES[u.updateType] || u.updateType} (${formatDateTimeShort(u.createdAt)})`,
+        exportName: `${req.code}_act${ui + 1}_img${ai + 1}_${(a.name || 'captura.jpg').replace(/[^a-zA-Z0-9._-]/g, '_')}`
+      }));
+    });
+  });
+  return all;
+}
+
+function buildClaudePrompt(req) {
+  const typeLabel = REQ_TYPES.find(t => t.id === req.reqType)?.label || req.reqType;
+  const stLabel = REQ_STATUS_META[req.status]?.label || req.status;
+  const allImgs = collectAllReqImages(req);
+  const lines = [
+    `# [${req.code} · v${req.revisionCount || 1}] ${req.title}`,
+    '',
+    '> **Instrucción para Claude:** Implementa este requerimiento en el repositorio **`erp-cobalto`** respetando la arquitectura actual (`PROYECTOS.html`, módulos `cobalto-*.js`, `cobalto-nube.js`, `firestore.rules`, sin romper la auditoría estática `node pruebas/auditoria-estatica.js` ni las pruebas E2E `node pruebas/correr-pruebas.js`).',
+    '',
+    '## 1. Ficha de Identificación',
+    `- **Código / Versión:** ${req.code} (v${req.revisionCount || 1})`,
+    `- **Tipo:** ${typeLabel}`,
+    `- **Prioridad:** ${req.priority} · **Estatus actual:** ${stLabel}`,
+    `- **Departamento solicitante:** ${req.requestingDept || 'No especificado'}`,
+    `- **Persona que lo solicitó:** ${req.requestedBy || 'No especificado'}`,
+    `- **Levantado por:** ${req.capturedBy || 'No especificado'}`,
+    `- **Módulo destino del ERP:** ${req.targetModule || 'No especificado'}`,
+    `- **Ventana / Pestaña / Botón exacto:** ${req.targetScreen || 'No especificado'}`,
+    `- **Archivos del ERP involucrados:** ${req.relatedFiles || 'Revisar módulo correspondiente en erp-cobalto'}`,
+    ''
+  ];
+
+  if (req.currentProblem) {
+    lines.push('## 2. Situación Actual / Problema Detectado en Pruebas', req.currentProblem, '');
+  }
+  lines.push('## 3. Especificación Detallada del Requerimiento', req.requirementDetail || '—', '');
+  if (req.expectedBenefit) {
+    lines.push('## 4. Beneficio Esperado / ¿En qué ayudará?', req.expectedBenefit, '');
+  }
+  if (req.affectedFields) {
+    lines.push('## 5. Datos, Campos, Cálculos o Integraciones Requeridas', req.affectedFields, '');
+  }
+
+  lines.push('## 6. Notificaciones a Otros Departamentos');
+  if ((req.notifyDepts || []).length) {
+    lines.push(`- **Departamentos a notificar:** ${req.notifyDepts.join(', ')}`);
+    lines.push(`- **Disparador y mensaje esperado:** ${req.notificationTrigger || 'Enviar aviso por Centro de Avisos (CobaltoComunicacion)'}`);
+  } else {
+    lines.push('- No requiere notificación automática a otros departamentos.');
+  }
+  lines.push('');
+
+  if (req.permissionsRoles || req.acceptanceCriteria) {
+    lines.push('## 7. Permisos, Roles y Criterios de Validación');
+    if (req.permissionsRoles) lines.push(`- **Permisos / Roles:** ${req.permissionsRoles}`);
+    if (req.acceptanceCriteria) lines.push(`- **Criterios de prueba / aceptación:** ${req.acceptanceCriteria}`);
+    lines.push('');
+  }
+
+  if (allImgs.length) {
+    lines.push(`## 8. Evidencias Visuales / Capturas Adjuntas (${allImgs.length})`);
+    lines.push('*(Adjuntar las imágenes correspondientes a este prompt o usar la Ficha HTML/PDF con imágenes embebidas)*');
+    allImgs.forEach((img, i) => {
+      lines.push(`${i + 1}. **\`${img.exportName}\`** (${img.sourceLabel})${img.caption ? ' — ' + img.caption : ''}`);
+    });
+    lines.push('');
+  }
+
+  const updates = req.updates || [];
+  if (updates.length) {
+    lines.push(`## 9. Historial de Comentarios, Ajustes y Actualizaciones Posteriores (${updates.length})`);
+    updates.forEach((u, idx) => {
+      const uImgs = (u.attachments || []).length ? ` *(+${u.attachments.length} imagen/es)*` : '';
+      lines.push(`### ${idx + 1}. [${REQ_UPDATE_TYPES[u.updateType] || u.updateType}] · ${formatDateTimeShort(u.createdAt)} · ${u.authorName || u.authorEmail || 'Equipo'}${uImgs}`);
+      lines.push(u.body);
+      lines.push('');
+    });
+  }
+
+  lines.push('---', `Generado desde **NAIA TECNOLOGIES · PLANNING** el ${formatDateTimeShort(new Date().toISOString())}.`);
+  return lines.join('\n');
+}
+
+async function openReqExportModal(code) {
+  const req = reqItems.find(r => r.code === code);
+  if (!req) return;
+  currentExportReq = req;
+  const prompt = buildClaudePrompt(req);
+  const allImgs = collectAllReqImages(req);
+
+  document.getElementById('reqExportCode').textContent = `${req.code} · v${req.revisionCount || 1}`;
+  document.getElementById('reqExportTitle').textContent = req.title;
+  document.getElementById('reqClaudePromptText').value = prompt;
+  document.getElementById('reqExportStats').textContent = `${prompt.length.toLocaleString('es-MX')} car. · ${allImgs.length} imagen(es) · ${(req.updates || []).length} actualización(es)`;
+
+  const btnImgs = document.getElementById('btnDownloadClaudeImgs');
+  if (btnImgs) {
+    btnImgs.style.display = allImgs.length ? 'inline-flex' : 'none';
+    btnImgs.textContent = `Descargar Imágenes (${allImgs.length})`;
+  }
+
+  const wrap = document.getElementById('reqExportImagesWrap');
+  const grid = document.getElementById('reqExportImagesGrid');
+  if (allImgs.length) {
+    wrap.style.display = 'grid';
+    const urls = await Promise.all(allImgs.map(a => resolveAttachmentUrl(a)));
+    grid.innerHTML = allImgs.map((img, i) => {
+      const src = urls[i] || img.dataUrl || '';
+      return `
+        <div class="img-card">
+          <div class="img-thumb-wrap" onclick="openReqLightboxUrl('${esc(src).replace(/'/g,"\\'")}','${esc(img.caption || img.exportName).replace(/'/g,"\\'")}')">
+            ${src ? `<img src="${esc(src)}" alt="${esc(img.exportName)}">` : ''}
+          </div>
+          <div class="img-card-body">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(img.exportName)}">${esc(img.exportName)}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);">${esc(img.caption || img.sourceLabel)}</div>
+            <div class="img-card-btns">
+              <button type="button" class="btn btn-sm btn-gold" style="padding:3px 7px;font-size:10.5px;width:100%;" onclick="copyImageFromUrl('${esc(src).replace(/'/g,"\\'")}')">Copiar imagen para Claude</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } else {
+    wrap.style.display = 'none';
+    grid.innerHTML = '';
+  }
+
+  document.getElementById('reqExportBackdrop').classList.add('open');
+}
+
+function closeReqExportModal() {
+  document.getElementById('reqExportBackdrop')?.classList.remove('open');
+}
+
+async function copyImageFromUrl(url) {
+  if (!url) { toast('Imagen no disponible.'); return; }
+  try {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    const pngBlob = await new Promise(res => c.toBlob(res, 'image/png'));
+    if (navigator.clipboard && window.ClipboardItem && pngBlob) {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+      toast('Imagen copiada: pega directo en Claude con Ctrl+V');
+      return;
+    }
+    throw new Error('ClipboardItem no soportado');
+  } catch (e) {
+    toast('Tu navegador bloqueó copiar imagen directa; usa «Descargar Imágenes» o «Ficha HTML/PDF».');
+  }
+}
+
+async function downloadAllReqImages(req) {
+  const allImgs = collectAllReqImages(req);
+  if (!allImgs.length) return;
+  toast(`Descargando ${allImgs.length} imagen(es)…`);
+  for (const img of allImgs) {
+    const url = await resolveAttachmentUrl(img);
+    if (!url) continue;
+    const dataUrl = await urlToDataUrl(url);
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = img.exportName;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise(r => setTimeout(r, 180));
+  }
+}
+
+async function exportReqHtmlWithImages(req) {
+  toast('Generando ficha completa con imágenes embebidas…');
+  const prompt = buildClaudePrompt(req);
+  const allImgs = collectAllReqImages(req);
+  const embeddedImgs = [];
+  for (const img of allImgs) {
+    const url = await resolveAttachmentUrl(img);
+    if (!url) continue;
+    try {
+      const dataUrl = await urlToDataUrl(url);
+      embeddedImgs.push({ name: img.exportName, caption: img.caption || img.sourceLabel, dataUrl });
+    } catch (e) {}
+  }
+
+  const slug = String(req.title || 'requerimiento').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+  const htmlDoc = `<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>${esc(req.code)} · ${esc(req.title)}</title>
+<style>
+  body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #111827; max-width: 960px; margin: 28px auto; padding: 0 20px; line-height: 1.6; }
+  .head { border-bottom: 3px solid #111827; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .badge { display: inline-block; background: #111827; color: #facc15; padding: 3px 9px; border-radius: 5px; font-family: monospace; font-size: 12px; font-weight: 600; }
+  pre { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; line-height: 1.55; }
+  .img-block { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin: 14px 0; page-break-inside: avoid; }
+  .img-block img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin-top: 8px; }
+  .cap { font-size: 12px; color: #475569; font-weight: 600; }
+  .bar { margin-bottom: 14px; display: flex; gap: 8px; }
+  .bar button { padding: 8px 14px; background: #111827; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  @media print { .bar { display: none; } body { margin: 0; } }
+</style></head><body>
+<div class="bar"><button onclick="window.print()">Guardar como PDF / Imprimir (para subir directo a Claude)</button></div>
+<div class="head">
+  <div><span class="badge">${esc(req.code)} · v${req.revisionCount || 1}</span><h1 style="margin:8px 0 0;font-size:20px;">${esc(req.title)}</h1></div>
+  <div style="font-size:11px;color:#475569;text-align:right;">NAIA TECNOLOGIES · ERP COBALTO<br>${esc(formatDateTimeShort(new Date().toISOString()))}</div>
+</div>
+<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:.06em;">Especificación Completa para Claude</h2>
+<pre>${esc(prompt)}</pre>
+${embeddedImgs.length ? `<h2 style="font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-top:24px;">Capturas de Pantalla Embebidas (${embeddedImgs.length})</h2>` + embeddedImgs.map((im, i) => `<div class="img-block"><div class="cap">${i + 1}. ${esc(im.name)} — ${esc(im.caption)}</div><img src="${im.dataUrl}" alt="${esc(im.name)}"></div>`).join('') : ''}
+</body></html>`;
+
+  const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${req.code}_v${req.revisionCount || 1}_${slug}_claude.html`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast('Ficha completa con imágenes descargada (ábrela y usa Guardar como PDF para subirla a Claude)');
+}
+
+function openReqLightbox(idx) {
+  const att = reqDraftAttachments[idx];
+  if (!att) return;
+  resolveAttachmentUrl(att).then(url => openReqLightboxUrl(url || att.dataUrl || '', att.caption || att.name || ''));
+}
+
+function openReqLightboxUrl(url, caption) {
+  if (!url) return;
+  currentLightboxUrl = url;
+  document.getElementById('reqLightboxImg').src = url;
+  document.getElementById('reqLightboxCaption').textContent = caption || 'Captura adjunta';
+  document.getElementById('reqImgLightbox').classList.add('open');
+}
+
+function closeReqLightbox() {
+  document.getElementById('reqImgLightbox')?.classList.remove('open');
+  currentLightboxUrl = '';
+}
+
+function bindRequirementEvents() {
+  populateReqSelectors();
+
+  document.getElementById('btnOpenReqIntake')?.addEventListener('click', () => {
+    switchView('requirements');
+    openReqDrawer(null);
+  });
+  document.getElementById('btnNewReqHero')?.addEventListener('click', () => openReqDrawer(null));
+  document.getElementById('btnCloseReqDrawer')?.addEventListener('click', () => closeReqDrawer(false));
+  document.getElementById('btnCancelReqDrawer')?.addEventListener('click', () => closeReqDrawer(false));
+  document.getElementById('btnSaveReq')?.addEventListener('click', saveRequirement);
+  document.getElementById('btnDeleteReq')?.addEventListener('click', deleteCurrentRequirement);
+  document.getElementById('btnExpandReqDrawer')?.addEventListener('click', () => {
+    const panel = document.getElementById('reqDrawerPanel');
+    applyReqDrawerExpanded(!panel.classList.contains('expanded'));
+  });
+  document.getElementById('btnReqExportFromDrawer')?.addEventListener('click', () => {
+    if (editingReqId) openReqExportModal(editingReqId);
+  });
+  document.getElementById('btnToggleReqComplete')?.addEventListener('click', () => {
+    if (editingReqId) quickCompleteRequirement(editingReqId);
+  });
+  document.getElementById('btnAddReqUpdate')?.addEventListener('click', addReqUpdate);
+
+  // Auto-suggest ERP source files when module changes
+  document.getElementById('rfModule')?.addEventListener('change', e => {
+    const mod = ERP_MODULES.find(m => m.id === e.target.value);
+    const filesEl = document.getElementById('rfRelatedFiles');
+    if (mod && filesEl && (!filesEl.value.trim() || ERP_MODULES.some(m => m.files === filesEl.value.trim()))) {
+      filesEl.value = mod.files;
+    }
+    markReqDirty();
+  });
+
+  // Notify department chips toggle
+  document.getElementById('rfNotifyDeptsWrap')?.addEventListener('click', e => {
+    const chip = e.target.closest('.notify-chip');
+    if (!chip) return;
+    chip.classList.toggle('active');
+    markReqDirty();
+  });
+
+  // Dirty tracking on all requirement fields
+  ['rfTitle','rfType','rfPriority','rfStatus','rfDept','rfRequestedBy','rfCapturedBy','rfScreen','rfCurrentProblem','rfDetail','rfBenefit','rfAffectedFields','rfNotifyTrigger','rfPermissions','rfAcceptance','rfRelatedFiles'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', markReqDirty);
+    el.addEventListener('change', markReqDirty);
+  });
+
+  document.getElementById('reqDrawerBackdrop')?.addEventListener('click', e => {
+    if (e.target.id === 'reqDrawerBackdrop') {
+      if (reqDrawerDirty) { toast('Tienes cambios sin guardar: usa «Guardar Requerimiento» o «Cancelar».'); return; }
+      closeReqDrawer(false);
+    }
+  });
+
+  // Image dropzone + file picker + Ctrl+V paste
+  const dropzone = document.getElementById('rfImgDropzone');
+  const imgInput = document.getElementById('rfImgInput');
+  document.getElementById('btnPickReqImages')?.addEventListener('click', e => { e.stopPropagation(); imgInput?.click(); });
+  dropzone?.addEventListener('click', () => imgInput?.click());
+  dropzone?.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone?.addEventListener('drop', e => {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    handleReqImageFiles(e.dataTransfer?.files);
+  });
+  imgInput?.addEventListener('change', e => { handleReqImageFiles(e.target.files); e.target.value = ''; });
+
+  document.getElementById('btnPickUpdateImages')?.addEventListener('click', () => document.getElementById('ruImgInput')?.click());
+  document.getElementById('ruImgInput')?.addEventListener('change', e => {
+    const files = [...(e.target.files || [])].filter(f => f.type.startsWith('image/'));
+    if (files.length) {
+      reqUpdatePendingImages.push(...files);
+      document.getElementById('ruImgPendingLabel').textContent = `${reqUpdatePendingImages.length} imagen(es) lista(s)`;
+    }
+    e.target.value = '';
+  });
+
+  // Ctrl+V paste screenshot directly inside the Requirement Drawer
+  document.addEventListener('paste', e => {
+    if (!isReqDrawerOpen()) return;
+    const items = [...(e.clipboardData?.items || [])].filter(it => it.type && it.type.startsWith('image/'));
+    if (!items.length) return;
+    const files = items.map(it => it.getAsFile()).filter(Boolean);
+    if (!files.length) return;
+    if (document.activeElement?.id === 'ruBody') {
+      reqUpdatePendingImages.push(...files);
+      document.getElementById('ruImgPendingLabel').textContent = `${reqUpdatePendingImages.length} imagen(es) pegada(s)`;
+      toast('Captura pegada para la actualización');
+    } else {
+      handleReqImageFiles(files);
+    }
+  });
+
+  // Filters
+  ['reqFilterDept','reqFilterModule','reqFilterType','reqFilterStatus','reqFilterPriority'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', renderRequirementsView);
+  });
+  document.getElementById('reqSearchInput')?.addEventListener('input', renderRequirementsView);
+  document.getElementById('btnClearReqFilters')?.addEventListener('click', () => {
+    document.getElementById('reqFilterDept').value = 'ALL';
+    document.getElementById('reqFilterModule').value = 'ALL';
+    document.getElementById('reqFilterType').value = 'ALL';
+    document.getElementById('reqFilterStatus').value = 'OPEN';
+    document.getElementById('reqFilterPriority').value = 'ALL';
+    document.getElementById('reqSearchInput').value = '';
+    renderRequirementsView();
+  });
+
+  // Export modal events
+  document.getElementById('btnCloseReqExport')?.addEventListener('click', closeReqExportModal);
+  document.getElementById('reqExportBackdrop')?.addEventListener('click', e => {
+    if (e.target.id === 'reqExportBackdrop') closeReqExportModal();
+  });
+  document.getElementById('btnCopyClaudePrompt')?.addEventListener('click', async () => {
+    const txt = document.getElementById('reqClaudePromptText')?.value || '';
+    try { await navigator.clipboard.writeText(txt); toast('Resumen completo copiado — pégalo directo en Claude'); } catch (e) { toast('Selecciona y copia el texto manualmente.'); }
+  });
+  document.getElementById('btnDownloadClaudeMd')?.addEventListener('click', () => {
+    if (!currentExportReq) return;
+    const prompt = document.getElementById('reqClaudePromptText')?.value || buildClaudePrompt(currentExportReq);
+    const slug = String(currentExportReq.title || 'req').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+    const blob = new Blob([prompt], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${currentExportReq.code}_v${currentExportReq.revisionCount || 1}_${slug}.md`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Archivo Markdown (.md) descargado para Claude');
+  });
+  document.getElementById('btnDownloadClaudeHtml')?.addEventListener('click', () => {
+    if (currentExportReq) exportReqHtmlWithImages(currentExportReq);
+  });
+  document.getElementById('btnDownloadClaudeImgs')?.addEventListener('click', () => {
+    if (currentExportReq) downloadAllReqImages(currentExportReq);
+  });
+
+  // Lightbox
+  document.getElementById('btnLightboxClose')?.addEventListener('click', closeReqLightbox);
+  document.getElementById('reqImgLightbox')?.addEventListener('click', e => {
+    if (e.target.id === 'reqImgLightbox') closeReqLightbox();
+  });
+  document.getElementById('btnLightboxCopy')?.addEventListener('click', () => copyImageFromUrl(currentLightboxUrl));
+}
+
+bindRequirementEvents();
 
 /* ==================== INIT ==================== */
 renderAll();
