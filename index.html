@@ -1158,6 +1158,46 @@
   .req-lightbox.open { display: flex; }
   .req-lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
   .req-lightbox-bar { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--text-soft); font-size: 12.5px; }
+
+  /* ==================== COLABORADORES CON CUENTA EN NAIA (PERMISOS POR ETIQUETA) ==================== */
+  .collab-box {
+    border: 1px solid rgba(250, 204, 21, 0.28);
+    background: rgba(250, 204, 21, 0.045);
+    border-radius: 8px;
+    padding: 11px 13px;
+    display: grid;
+    gap: 8px;
+  }
+  .collab-box-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .collab-box-title {
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .collab-box-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+  .collab-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .collab-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-elev);
+    color: var(--text-soft); font-size: 11.5px; transition: all 0.14s ease; user-select: none;
+  }
+  .collab-chip:hover { border-color: var(--border-strong); color: #ffffff; }
+  .collab-chip.active {
+    border-color: rgba(250, 204, 21, 0.72);
+    background: rgba(250, 204, 21, 0.20);
+    color: #ffffff; font-weight: 500;
+  }
+  .collab-chip .role-tag {
+    font-family: var(--mono); font-size: 9.5px; opacity: 0.78;
+    padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,0.08);
+  }
+  .collab-shared-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 999px; font-size: 10px; font-family: var(--mono);
+    border: 1px solid rgba(250, 204, 21, 0.38); background: rgba(250, 204, 21, 0.12); color: var(--accent);
+  }
 </style>
 </head>
 <body>
@@ -1704,6 +1744,20 @@
         </div>
 
         <div class="field full">
+          <div class="collab-box" id="taskCollabBox">
+            <div class="collab-box-head">
+              <span class="collab-box-title">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Colaboradores con acceso (solo cuentas activas en NAIA)
+              </span>
+              <span id="taskCollabCount" style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);">Solo tú</span>
+            </div>
+            <div class="collab-box-sub">Solo los colaboradores que etiquetes aquí podrán ver este pendiente en su cuenta de NAIA Planning.</div>
+            <div class="collab-chips" id="taskCollabPicker"></div>
+          </div>
+        </div>
+
+        <div class="field full">
           <div class="desc-label-row">
             <label for="fDescription">Descripción / Levantamiento de Requerimientos</label>
             <div class="desc-meta">
@@ -1833,7 +1887,7 @@
 
     <div class="auth-body">
       <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">
-        Autoriza colaboradores por correo en un frente específico. Las cuentas con canal <strong style="color:#fdba74;">Solo ERP COBALTO</strong> sincronizan en vivo con tu módulo de Dirección del ERP y tienen bloqueado el acceso a NAIA Planning y a tus frentes AGM/NAIA.
+        Autoriza colaboradores por correo. Las cuentas con canal <strong style="color:var(--accent);">Acceso directo en NAIA Planning</strong> solo podrán ver tus pendientes y requerimientos <strong>donde los etiquetes en «Colaboradores»</strong> (además de los que ellos mismos creen). Las cuentas <strong style="color:#fdba74;">Solo ERP COBALTO</strong> sincronizan únicamente con el ERP y tienen bloqueado NAIA Planning.
       </div>
 
       <form id="teamInviteForm" style="display:grid;gap:10px;">
@@ -1967,6 +2021,19 @@
           <div class="field">
             <label for="rfRelatedFiles">Archivos del ERP involucrados (auto-sugeridos para Claude)</label>
             <input type="text" id="rfRelatedFiles" class="input" style="font-family:var(--mono);font-size:11.5px;" placeholder="Ej. cobalto-almacen-surtido.js, PROYECTOS.html">
+          </div>
+          <div class="field full">
+            <div class="collab-box" id="reqCollabBox">
+              <div class="collab-box-head">
+                <span class="collab-box-title">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  Colaboradores con acceso (solo cuentas activas en NAIA)
+                </span>
+                <span id="reqCollabCount" style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);">Solo tú</span>
+              </div>
+              <div class="collab-box-sub">Solo los usuarios con cuenta en NAIA que selecciones aquí podrán ver, comentar o agregar ajustes en este requerimiento.</div>
+              <div class="collab-chips" id="reqCollabPicker"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -2375,6 +2442,7 @@ async function syncTaskRow(task) {
       due_date: task.dueDate || null,
       people: Array.isArray(task.people) ? task.people : [],
       tags: Array.isArray(task.tags) ? task.tags : [],
+      assigned_collaborators: Array.isArray(task.assignedCollaborators) ? task.assignedCollaborators : [],
       is_weekly_goal: !!task.isWeeklyGoal,
       pinned_today: !!task.pinnedToday,
       sort_order: sortOrder,
@@ -2588,7 +2656,7 @@ async function pullFromSupabase(opts = {}) {
   try {
     const [wsRes, tRes, sRes, lRes, mRes] = await Promise.all([
       sb.from('workspaces').select('id, owner_id, code, name, subtitle, color, sort_order').order('sort_order', { ascending: true }).order('id', { ascending: true }),
-      sb.from('tasks').select('id, code, workspace_id, title, description, priority, status, due_date, people, tags, is_weekly_goal, pinned_today, sort_order, updated_at, updated_by_email').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      sb.from('tasks').select('id, code, workspace_id, title, description, priority, status, due_date, people, tags, assigned_collaborators, is_weekly_goal, pinned_today, sort_order, updated_at, updated_by_email').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       sb.from('task_subtasks').select('id, task_id, client_id, text, done, group_name, sort_order').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       sb.from('task_logs').select('id, task_id, logged_at_label, body, sort_order, author_email').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       sb.from('workspace_members').select('id, workspace_id, member_email, role, access_channel, user_id').order('created_at', { ascending: true })
@@ -2665,6 +2733,7 @@ async function pullFromSupabase(opts = {}) {
       dueDate: t.due_date || '',
       people: Array.isArray(t.people) ? t.people : [],
       tags: Array.isArray(t.tags) ? t.tags : [],
+      assignedCollaborators: Array.isArray(t.assigned_collaborators) ? t.assigned_collaborators : [],
       isWeeklyGoal: !!t.is_weekly_goal,
       pinnedToday: !!t.pinned_today,
       updatedBy: t.updated_by_email || '',
@@ -2736,6 +2805,7 @@ function subscribeRealtime() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => scheduleRealtimePull(true))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'task_subtasks' }, () => scheduleRealtimePull(true))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'task_logs' }, () => scheduleRealtimePull(true))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'workspace_members' }, () => scheduleRealtimePull(false))
     .on('postgres_changes', { event: '*', schema: 'public', table: 'erp_requirements' }, () => scheduleReqRealtimePull())
     .on('postgres_changes', { event: '*', schema: 'public', table: 'erp_requirement_updates' }, () => scheduleReqRealtimePull())
     .subscribe((status) => {
@@ -2830,6 +2900,97 @@ function syncWorkspaceControlsVisibility() {
   updateRequirementsVisibility();
 }
 
+/* ==================== COLABORADORES CON CUENTA EN NAIA (PERMISOS POR ETIQUETA) ==================== */
+function getActiveNaiaCollaborators() {
+  const byEmail = new Map();
+  (teamMembersCache || []).forEach(m => {
+    if (!m || m.access_channel !== 'naia' || !m.user_id || m.role === 'owner') return;
+    const email = String(m.member_email || '').trim().toLowerCase();
+    if (!email) return;
+    const prev = byEmail.get(email);
+    if (!prev || m.role === 'editor') {
+      byEmail.set(email, {
+        email,
+        shortName: email.split('@')[0],
+        role: m.role === 'editor' ? 'editor' : 'viewer'
+      });
+    }
+  });
+  return [...byEmail.values()].sort((a, b) => a.email.localeCompare(b.email));
+}
+
+function getPendingNaiaInvites() {
+  const activeSet = new Set(getActiveNaiaCollaborators().map(c => c.email));
+  const pending = new Set();
+  (teamMembersCache || []).forEach(m => {
+    if (!m || m.access_channel !== 'naia' || m.user_id || m.role === 'owner') return;
+    const email = String(m.member_email || '').trim().toLowerCase();
+    if (email && !activeSet.has(email)) pending.add(email);
+  });
+  return [...pending].sort();
+}
+
+function openTeamInviteForNaia() {
+  openTeamModal();
+  const wsSel = document.getElementById('teamWorkspace');
+  const chSel = document.getElementById('teamChannel');
+  if (wsSel) wsSel.value = 'NAIA';
+  if (chSel) chSel.value = 'naia';
+}
+
+function updateCollaboratorCountLabel(containerId, countId) {
+  const el = document.getElementById(countId);
+  if (!el) return;
+  const sel = getSelectedCollaborators(containerId);
+  el.textContent = sel.length ? `${sel.length} etiquetado(s)` : 'Solo tú';
+  el.style.color = sel.length ? 'var(--accent)' : 'var(--text-muted)';
+}
+
+function renderCollaboratorPicker(containerId, countId, selectedEmails) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  const selected = new Set((Array.isArray(selectedEmails) ? selectedEmails : []).map(x => String(x || '').trim().toLowerCase()).filter(Boolean));
+  const active = getActiveNaiaCollaborators();
+  const pending = getPendingNaiaInvites();
+
+  if (!active.length) {
+    const pendHtml = pending.length
+      ? `<div style="font-size:11px;color:var(--cobalto);margin-top:4px;">Invitados sin cuenta activada aún en NAIA: ${pending.map(e => esc(e)).join(', ')}. Aparecerán aquí en cuanto creen/confirmen su cuenta.</div>`
+      : '';
+    const inviteBtn = isBoardOwner
+      ? `<button type="button" class="btn btn-sm btn-gold" style="margin-top:6px;" onclick="openTeamInviteForNaia()">+ Autorizar usuario en NAIA</button>`
+      : '';
+    box.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);line-height:1.45;">
+      Aún no hay colaboradores con cuenta activa en NAIA para etiquetar.${pendHtml}
+      ${inviteBtn}
+    </div>`;
+    updateCollaboratorCountLabel(containerId, countId);
+    return;
+  }
+
+  const chipsHtml = active.map(c => {
+    const isOn = selected.has(c.email);
+    return `<button type="button" class="collab-chip ${isOn ? 'active' : ''}" data-collab-email="${esc(c.email)}" title="${esc(c.email)} (${c.role === 'editor' ? 'Editor' : 'Solo lectura'})">
+      <span>${isOn ? '✓' : '+'}</span>
+      <span>${esc(c.email)}</span>
+      <span class="role-tag">${c.role === 'editor' ? 'Editor' : 'Lectura'}</span>
+    </button>`;
+  }).join('');
+
+  const pendHtml = pending.length
+    ? `<div style="width:100%;font-size:10.5px;color:var(--text-muted);margin-top:4px;">Pendientes de activar cuenta en NAIA (no seleccionables aún): ${pending.map(e => esc(e)).join(', ')}</div>`
+    : '';
+
+  box.innerHTML = chipsHtml + pendHtml;
+  updateCollaboratorCountLabel(containerId, countId);
+}
+
+function getSelectedCollaborators(containerId) {
+  return [...document.querySelectorAll(`#${containerId} .collab-chip.active`)]
+    .map(el => String(el.dataset.collabEmail || '').trim().toLowerCase())
+    .filter(Boolean);
+}
+
 function setTeamMessage(text, kind) {
   const el = document.getElementById('teamMsg');
   if (!el) return;
@@ -2847,6 +3008,8 @@ async function loadTeamMembers() {
   if (!error && data) {
     teamMembersCache = data;
     renderTeamMembers();
+    if (isDrawerOpen()) renderCollaboratorPicker('taskCollabPicker', 'taskCollabCount', getSelectedCollaborators('taskCollabPicker'));
+    if (isReqDrawerOpen()) renderCollaboratorPicker('reqCollabPicker', 'reqCollabCount', getSelectedCollaborators('reqCollabPicker'));
   }
 }
 
@@ -3582,6 +3745,7 @@ function renderTaskCardHTML(t, compact) {
           <div class="task-meta-row">
             <div class="task-chips">
               ${(t.people || []).map(p => `<span class="person-chip" onclick="filterByPerson('${esc(p).replace(/'/g,"\\'")}')" title="Filtrar por ${esc(p)}">${SVG.user}${esc(p)}</span>`).join('')}
+              ${(t.assignedCollaborators && t.assignedCollaborators.length) ? `<span class="collab-shared-badge" title="Compartido en NAIA con: ${esc(t.assignedCollaborators.join(', '))}">NAIA · ${t.assignedCollaborators.length}</span>` : ''}
               ${!compact ? (t.tags || []).map(tag => `<span class="tag-chip">#${esc(tag)}</span>`).join('') : ''}
               ${(t.logs && t.logs.length) ? `<span class="tag-chip" style="display:inline-flex;align-items:center;gap:4px;" title="Última nota: ${esc(t.logs[t.logs.length-1].text)}">${SVG.note}${t.logs.length}</span>` : ''}
             </div>
@@ -3953,6 +4117,7 @@ function persistDrawerDraftNow() {
     dueDate: document.getElementById('fDueDate').value,
     people: document.getElementById('fPeople').value,
     tags: document.getElementById('fTags').value,
+    assignedCollaborators: getSelectedCollaborators('taskCollabPicker'),
     description: document.getElementById('fDescription').value,
     isWeeklyGoal: document.getElementById('fWeeklyGoal').checked,
     pinnedToday: document.getElementById('fPinnedToday').checked,
@@ -4013,6 +4178,7 @@ function openDrawer(taskId = null, prefillDate = '') {
   document.getElementById('fDueDate').value = useDraft ? (draft.dueDate || '') : (t.dueDate || '');
   document.getElementById('fPeople').value = useDraft ? (draft.people || '') : (t.people || []).join(', ');
   document.getElementById('fTags').value = useDraft ? (draft.tags || '') : (t.tags || []).join(', ');
+  renderCollaboratorPicker('taskCollabPicker', 'taskCollabCount', useDraft && Array.isArray(draft.assignedCollaborators) ? draft.assignedCollaborators : (t.assignedCollaborators || []));
   document.getElementById('fDescription').value = useDraft ? (draft.description || '') : (t.description || '');
   document.getElementById('fWeeklyGoal').checked = useDraft ? !!draft.isWeeklyGoal : !!t.isWeeklyGoal;
   document.getElementById('fPinnedToday').checked = useDraft ? !!draft.pinnedToday : !!t.pinnedToday;
@@ -4108,6 +4274,7 @@ function saveModalTask() {
     dueDate: document.getElementById('fDueDate').value,
     people: document.getElementById('fPeople').value.split(',').map(x => x.trim()).filter(Boolean),
     tags: document.getElementById('fTags').value.split(',').map(x => x.trim()).filter(Boolean),
+    assignedCollaborators: getSelectedCollaborators('taskCollabPicker'),
     description: document.getElementById('fDescription').value.trim(),
     isWeeklyGoal: document.getElementById('fWeeklyGoal').checked,
     pinnedToday: document.getElementById('fPinnedToday').checked,
@@ -4287,6 +4454,16 @@ document.getElementById('mNewLogText').addEventListener('keydown', e => { if (e.
   if (!el) return;
   el.addEventListener('input', markDrawerDirty);
   el.addEventListener('change', markDrawerDirty);
+});
+document.getElementById('taskCollabPicker')?.addEventListener('click', e => {
+  const chip = e.target.closest('.collab-chip');
+  if (!chip) return;
+  const nowOn = !chip.classList.contains('active');
+  chip.classList.toggle('active', nowOn);
+  const ico = chip.querySelector('span');
+  if (ico) ico.textContent = nowOn ? '✓' : '+';
+  updateCollaboratorCountLabel('taskCollabPicker', 'taskCollabCount');
+  markDrawerDirty();
 });
 document.getElementById('taskDrawerBackdrop').addEventListener('click', e => {
   if (e.target.id === 'taskDrawerBackdrop') {
@@ -4712,6 +4889,7 @@ async function loadRequirementsFromSupabase(opts = {}) {
       permissionsRoles: r.permissions_roles || '',
       acceptanceCriteria: r.acceptance_criteria || '',
       relatedFiles: r.related_files || '',
+      assignedCollaborators: Array.isArray(r.assigned_collaborators) ? r.assigned_collaborators : [],
       attachments: Array.isArray(r.attachments) ? r.attachments : [],
       completedAt: r.completed_at || null,
       completedByEmail: r.completed_by_email || '',
@@ -4840,6 +5018,7 @@ function renderRequirementsView() {
             <span class="badge b-${esc(r.priority)}">${esc(r.priority)}</span>
             <span class="req-pill st-${esc(r.status)}">${esc(stMeta.label)}</span>
             <span class="req-pill">${esc(typeLabel(r.reqType))}</span>
+            ${(r.assignedCollaborators && r.assignedCollaborators.length) ? `<span class="collab-shared-badge" title="Compartido en NAIA con: ${esc(r.assignedCollaborators.join(', '))}">NAIA · ${r.assignedCollaborators.length}</span>` : ''}
           </div>
           <span style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);">${esc(formatDateTimeShort(r.updatedAt || r.createdAt))}</span>
         </div>
@@ -4918,6 +5097,7 @@ function persistReqDraftNow() {
     permissionsRoles: document.getElementById('rfPermissions').value,
     acceptanceCriteria: document.getElementById('rfAcceptance').value,
     relatedFiles: document.getElementById('rfRelatedFiles').value,
+    assignedCollaborators: getSelectedCollaborators('reqCollabPicker'),
     savedAt: Date.now()
   };
   try { localStorage.setItem(REQ_DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
@@ -5095,6 +5275,7 @@ async function openReqDrawer(reqCode = null, focusUpdates = false) {
   document.getElementById('rfPermissions').value = src.permissionsRoles || '';
   document.getElementById('rfAcceptance').value = src.acceptanceCriteria || '';
   document.getElementById('rfRelatedFiles').value = src.relatedFiles || '';
+  renderCollaboratorPicker('reqCollabPicker', 'reqCollabCount', useDraft && Array.isArray(draft.assignedCollaborators) ? draft.assignedCollaborators : (existing?.assignedCollaborators || []));
   document.getElementById('ruAuthor').value = cloudUser?.email ? cloudUser.email.split('@')[0] : '';
   document.getElementById('ruBody').value = '';
 
@@ -5203,6 +5384,7 @@ async function saveRequirement() {
       permissions_roles: document.getElementById('rfPermissions').value.trim(),
       acceptance_criteria: document.getElementById('rfAcceptance').value.trim(),
       related_files: document.getElementById('rfRelatedFiles').value.trim(),
+      assigned_collaborators: getSelectedCollaborators('reqCollabPicker'),
       attachments: cleanAttachments,
       completed_at: statusVal === 'completado' ? (existing?.completedAt || nowIso) : null,
       completed_by_email: statusVal === 'completado' ? (existing?.completedByEmail || actorEmail) : '',
@@ -5244,6 +5426,7 @@ async function saveRequirement() {
         permissionsRoles: rowPayload.permissions_roles,
         acceptanceCriteria: rowPayload.acceptance_criteria,
         relatedFiles: rowPayload.related_files,
+        assignedCollaborators: rowPayload.assigned_collaborators,
         attachments: cleanAttachments,
         completedAt: rowPayload.completed_at,
         completedByEmail: rowPayload.completed_by_email,
@@ -5732,6 +5915,18 @@ function bindRequirementEvents() {
     const chip = e.target.closest('.notify-chip');
     if (!chip) return;
     chip.classList.toggle('active');
+    markReqDirty();
+  });
+
+  // Collaborators with NAIA account toggle
+  document.getElementById('reqCollabPicker')?.addEventListener('click', e => {
+    const chip = e.target.closest('.collab-chip');
+    if (!chip) return;
+    const nowOn = !chip.classList.contains('active');
+    chip.classList.toggle('active', nowOn);
+    const ico = chip.querySelector('span');
+    if (ico) ico.textContent = nowOn ? '✓' : '+';
+    updateCollaboratorCountLabel('reqCollabPicker', 'reqCollabCount');
     markReqDirty();
   });
 
